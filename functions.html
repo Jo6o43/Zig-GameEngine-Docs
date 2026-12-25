@@ -13,7 +13,7 @@
 <h1>Script functions</h1>
 <p class="lead">What scripts can ask of the engine, by subject.</p>
 <p>Every script function gets the <code>entity</code> that it belongs to. A <code>?</code> marks what may be left out, or an answer that may be <code>nil</code>. Unless told otherwise, places are in the world, in meters, and functions work everywhere but in <code>on_init</code>. Many return <code>false</code> when they could not do it.</p>
-<h2>This entity</h2>
+<h2 id="this-entity">This entity</h2>
 <div class="function" id="name"><code>entity.name: string</code>
 <p>The entity's name in the scene.</p></div>
 <div class="function" id="id"><code>entity.id: string</code>
@@ -44,7 +44,7 @@
 <p>Multiplies the color of this entity's mesh and of all below it, 0 to 10 for each part: 1, 1, 1 is as the scene has it. What glows keeps its glow. It lasts until the next call.</p></div>
 <div class="function" id="setVisible"><code>entity.setVisible(visible: boolean) -&gt; boolean</code>
 <p>Whether the mesh of this entity and those of all below it are drawn and cast shadows. Physics, lights, particles and scripts go on.</p></div>
-<h2>Other entities</h2>
+<h2 id="other-entities">Other entities</h2>
 <div class="function" id="find"><code>entity.find(name: string) -&gt; string?</code>
 <p>The entity with a name, of several the one with the lowest ID. Without one, the <code>prefab_source</code> with that name, for <code>spawn</code>.</p></div>
 <div class="function" id="findTagged"><code>entity.findTagged(tag: string) -&gt; { string }</code>
@@ -63,14 +63,14 @@
 <p>Tells the script of one entity something: it alone hears a "message" with this name, up to 32 bytes, and value, 0 unless given, after the fixed step. False without a working script there, as yet after <code>spawn</code>, or while 512 events wait.</p></div>
 <div class="function" id="emit"><code>entity.emit(code: number, value: number) -&gt; boolean</code>
 <p>Tells all scripts something: a <code>custom</code> event with a code and a value of your choice.</p></div>
-<h2>Health</h2>
+<h2 id="health-2">Health</h2>
 <div class="function" id="health"><code>entity.health(id: string) -&gt; number?</code>
 <p>nil without a <code>health</code> component, or once the entity is gone.</p></div>
 <div class="function" id="damage"><code>entity.damage(id: string, amount: number) -&gt; boolean</code>
 <p>Takes health away. Scripts hear <code>damaged</code>, and <code>death</code> at zero, with this entity as <code>other</code>. At zero an entity goes, without hearing of it, unless its <code>health</code> says <code>stays_when_dead</code>; then <code>heal</code> brings it back. False when nothing changed.</p></div>
 <div class="function" id="heal"><code>entity.heal(id: string, amount: number) -&gt; boolean</code>
 <p>Gives health back, up to its maximum. False when nothing changed.</p></div>
-<h2>Input</h2>
+<h2 id="input">Input</h2>
 <div class="function" id="keyDown"><code>entity.keyDown(key: Key) -&gt; boolean</code>
 <p>Whether a key or button is held. See Input for the names.</p></div>
 <div class="function" id="keyPressed"><code>entity.keyPressed(key: Key) -&gt; boolean</code>
@@ -85,7 +85,7 @@
 <p>Whether the game shows in a headset. Always false in <code>on_init</code>: ask in <code>on_update</code>.</p></div>
 <div class="function" id="vibrate"><code>entity.vibrate(hand: "left" | "right", strength: number, seconds: number) -&gt; boolean</code>
 <p>Shakes a controller: strength 0 to 1, for up to 5 seconds. False without a headset.</p></div>
-<h2>Moving</h2>
+<h2 id="moving">Moving</h2>
 <div class="function" id="moveCharacter"><code>entity.moveCharacter(x: number, z: number) -&gt; boolean</code>
 <p>character_controller only. Walks at x, z meters per second until told otherwise, climbing steps and slopes.</p></div>
 <div class="function" id="jump"><code>entity.jump(speed: number) -&gt; boolean</code>
@@ -108,7 +108,7 @@
 <p>Speed of this entity's hinge in degrees per second, or of its slider in meters per second. False without a <code>joint</code> whose <code>motor_force</code> is above zero.</p></div>
 <div class="function" id="drive"><code>entity.drive(forward: number, steer: number?, handbrake: number?) -&gt; boolean</code>
 <p><code>vehicle</code> only. Forward and steer go from -1 to 1, to the right for steer, and the handbrake from 0 to 1. Driving against the motion brakes. Lasts until the next call.</p></div>
-<h2>Seeing and finding a way</h2>
+<h2 id="seeing-and-finding-a-way">Seeing and finding a way</h2>
 <div class="function" id="raycast"><code>entity.raycast(x: number, y: number, z: number, dx: number, dy: number, dz: number, distance: number) -&gt; RaycastHit?</code>
 <p>Origin, direction and length in world space. Ignores the calling entity. In on_update it hits things where they are shown, like positionOf.</p></div>
 <div class="function" id="pick"><code>entity.pick(x: number, y: number, distance: number) -&gt; RaycastHit?</code>
@@ -121,7 +121,7 @@
 <p>Points on the ground to walk to one after the other, from this entity to the place nearest below the position, around what stands still. nil without a way. Costs more the farther it is, so ask a few times a second, not every step.</p></div>
 <div class="function" id="walkTo"><code>entity.walkTo(x: number, y: number, z: number, speed: number, near: number?) -&gt; "walking" | "there" | "lost"</code>
 <p>Walks a <code>character_controller</code> to a place, around the walls and other characters, at a speed in meters per second. Call it in every <code>on_fixed_update</code>, also with a place that moves: it looks for a new way by itself. The answer is <code>"there"</code> once the way left is no longer than <code>near</code>, 0.2 at least, <code>"lost"</code> without a way, and <code>"walking"</code> until then. To stop on the way, call <code>moveCharacter(0, 0)</code> instead.</p></div>
-<h2>Animation</h2>
+<h2 id="animation">Animation</h2>
 <div class="function" id="playAnimation"><code>entity.playAnimation(clip: string, fade: number?, loop: boolean?) -&gt; boolean</code>
 <p>Switches this entity's animator to a clip, crossfading for <code>fade</code> seconds (0.2 by default). Repeating the current clip is harmless. <code>loop</code> replaces the animator's own; without it a clip holds its last pose, also when asked for again: play another first, or use a layer.</p></div>
 <div class="function" id="blendAnimations"><code>entity.blendAnimations(clips: { [string]: number }, value: number, fade: number?) -&gt; boolean</code>
@@ -148,7 +148,7 @@
 <p>Hands a limp model back to the animation over some seconds, 0.4 unless given.</p></div>
 <div class="function" id="pushRagdoll"><code>entity.pushRagdoll(joint: string, x: number, y: number, z: number) -&gt; boolean</code>
 <p>An impulse for a limp model, on the part with that joint or, for "", on all.</p></div>
-<h2>Light, sky and particles</h2>
+<h2 id="light-sky-and-particles">Light, sky and particles</h2>
 <div class="function" id="setLight"><code>entity.setLight(intensity: number, r: number?, g: number?, b: number?) -&gt; boolean</code>
 <p>Changes the intensity of this entity's <code>point_light</code>, <code>spot_light</code> and <code>directional_light</code>, 0 for off, and with three more numbers their color, which is the scene's without them. It lasts until the next call. False without such a light, or for a number below zero or above a million.</p></div>
 <div class="function" id="flash"><code>entity.flash(x: number, y: number, z: number, r: number, g: number, b: number, intensity: number, range: number, seconds: number) -&gt; boolean</code>
@@ -161,7 +161,7 @@
 <p>Throws a number of particles from this entity's <code>particle_emitter</code> at once. Works in <code>on_destroy</code> too. An entity that was just made has its emitter after its first frame.</p></div>
 <div class="function" id="setEmitting"><code>entity.setEmitting(on: boolean) -&gt; boolean</code>
 <p>Switches this entity's <code>particle_emitter</code> on or off. Works in <code>on_destroy</code> too.</p></div>
-<h2>Sound</h2>
+<h2 id="sound">Sound</h2>
 <div class="function" id="playSound"><code>entity.playSound(path: string, gain: number?, pitch: number?) -&gt; boolean</code>
 <p>Plays a WAV file, equally loud everywhere. The path starts from the folder of the scene. Pitch is how fast it plays, from 0.5 to 2; false beyond that.</p></div>
 <div class="function" id="playSoundHere"><code>entity.playSoundHere(path: string, gain: number?, pitch: number?) -&gt; boolean</code>
@@ -170,7 +170,7 @@
 <p>Gain and pitch of this entity's <code>audio_source</code>, which plays on: 0 only silences it. The pitch is the scene's when left out. It lasts until the next call. False without an audio_source or for values that playSound refuses.</p></div>
 <div class="function" id="setVolume"><code>entity.setVolume(volume: number) -&gt; boolean</code>
 <p>Master gain, 0 to 1. It stays across scenes, but is not saved.</p></div>
-<h2>On the screen</h2>
+<h2 id="on-the-screen">On the screen</h2>
 <div class="function" id="drawText"><code>entity.drawText(text: string, x: number, y: number, size: number?, align: number?, r: number?, g: number?, b: number?, a: number?) -&gt; boolean</code>
 <p>Shows text for one frame, so call it from every on_update. Position is a fraction of the screen, size a fraction of its height (default 0.04). <code>align</code> 0 starts at x (the default), 0.5 centers on it and 1 ends there. Color and opacity are 0 to 1, white without them.</p></div>
 <div class="function" id="drawRect"><code>entity.drawRect(x: number, y: number, w: number, h: number, r: number, g: number, b: number, a: number?) -&gt; boolean</code>
@@ -181,7 +181,7 @@
 <p>Draws a button. True in the frame it is clicked, or accepted with Enter, Space or the A button. Up, Down and the d-pad move between widgets in the order they are drawn. Only in <code>on_update</code>; elsewhere it raises an error.</p></div>
 <div class="function" id="slider"><code>entity.slider(value: number, min: number, max: number, x: number, y: number, w: number, h: number) -&gt; number</code>
 <p>Draws a slider and returns the new value. Dragging sets it; Left, Right and the d-pad step it. Only in <code>on_update</code>; elsewhere it raises an error.</p></div>
-<h2>The game</h2>
+<h2 id="the-game">The game</h2>
 <div class="function" id="setPaused"><code>entity.setPaused(paused: boolean) -&gt; boolean</code>
 <p>Stops physics, on_fixed_update, animation and particles. on_update goes on with dt 0.</p></div>
 <div class="function" id="setTimeScale"><code>entity.setTimeScale(scale: number) -&gt; boolean</code>
@@ -195,6 +195,7 @@
 <div class="function" id="load"><code>entity.load(key: string) -&gt; (number | boolean | string)?</code>
 <p>What was saved under this name, or <code>nil</code>.</p></div>
 </main>
+<script src="search.js"></script>
 <script src="manual.js"></script>
 </body>
 </html>

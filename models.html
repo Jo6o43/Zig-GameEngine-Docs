@@ -12,21 +12,21 @@
 <main>
 <h1>Models and animation</h1>
 <p class="lead">Bring in what you made in Blender, and move it.</p>
-<h2>Files</h2>
+<h2 id="files">Files</h2>
 <p>Use glTF, <code>.glb</code> or <code>.gltf</code>, for anything with materials or animation. Blender writes it with <em>File, Export, glTF 2.0</em>. Simple shapes may also be OBJ files, and <code>builtin:cube</code> is always there.</p>
-<h2>Into the scene</h2>
+<h2 id="into-the-scene">Into the scene</h2>
 <ul>
 <li>Drag a model from the assets into the view, or click it to add it where it was made.</li>
 <li>Click it again after you changed the file: the editor updates what came from it and keeps what you changed by hand.</li>
 <li>To name one part yourself, <code>models/robot.glb#0/1</code> is the second part of the first mesh, and <code>models/robot.glb#1</code> the second material.</li>
 </ul>
-<h2>Play a clip</h2>
+<h2 id="play-a-clip">Play a clip</h2>
 <p>Put an <code>animator</code> on the model or on an entity above it. <code>clip</code> names what plays from the start. Scripts change it:</p>
 <pre><code>entity.playAnimation("run", 0.2)                             -- over 0.2 seconds
 entity.blendAnimations({ idle = 0, walk = 2, run = 6 }, speed) -- a mix by speed
 entity.playLayer(1, "wave", "Spine")                          -- only from the spine up</code></pre>
 <p><a href="tutorial-character.html">An animated character</a> does this step by step.</p>
-<h2>Many states: a file instead of a script</h2>
+<h2 id="many-states-a-file-instead-of-a-script">Many states: a file instead of a script</h2>
 <p>With jumps, rolls and hits the script soon gets long. Write down what follows what in a <code>.states</code> file and name it in the animator's <code>states</code>:</p>
 <pre><code>{
   "start": "move",
@@ -42,16 +42,17 @@ entity.playLayer(1, "wave", "Spine")                          -- only from the s
 <p>The script then only says how things are:</p>
 <pre><code>entity.setAnimation("speed", speed)
 entity.setAnimation("grounded", grounded)</code></pre>
-<h2>Steps you can hear</h2>
+<h2 id="steps-you-can-hear">Steps you can hear</h2>
 <p>Name moments of a clip in the animator's <code>events</code>, as in <code>run 0.15 step, run 0.45 step</code>. The scripts hear an <a href="events.html#animation"><code>animation</code></a> event with the name <code>step</code>.</p>
-<h2>Something in the hand</h2>
+<h2 id="something-in-the-hand">Something in the hand</h2>
 <p>Make the sword a child of the entity with the <code>animator</code>, and give it an <code>attachment</code> with the name of a joint. It goes wherever that joint goes. The editor shows it at the joint too, on the model standing still, so you can drag and turn it until it sits right.</p>
-<h2>Falling down</h2>
+<h2 id="falling-down">Falling down</h2>
 <p>Add a <code>ragdoll</code> beside the animator. <code>startRagdoll()</code> lets the model drop as it is, <code>pushRagdoll</code> gives it a kick, and <code>stopRagdoll()</code> brings the animation back.</p>
-<h2>Faces</h2>
+<h2 id="faces">Faces</h2>
 <p><code>setMorph("smile", 0.8)</code> holds a shape key of the model at that strength.</p>
-<div class="note"><p>Try all of this in <code>examples/playground</code>. The details are in the wiki's <a href="../wiki/gltf.md">glTF page</a>.</p></div>
+<div class="note"><p>Try all of this in <code>examples/playground</code>. The details are in the wiki's glTF page (<code>docs/wiki/gltf.md</code> in the engine's folder).</p></div>
 </main>
+<script src="search.js"></script>
 <script src="manual.js"></script>
 </body>
 </html>

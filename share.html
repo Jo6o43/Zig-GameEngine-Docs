@@ -12,7 +12,7 @@
 <main>
 <h1>4. Look and share</h1>
 <p class="lead">A sky of your own, and a folder that runs on another computer.</p>
-<h2>A better sky</h2>
+<h2 id="a-better-sky">A better sky</h2>
 <ol>
 <li><strong>New entity</strong>, named <code>Sky</code>. It needs no transform, as it is everywhere.</li>
 <li><strong>Add environment</strong> and set the values below.</li>
@@ -27,16 +27,17 @@
 <tr><td><code>saturation</code></td><td>1.4</td><td>Stronger colors</td></tr>
 </table></div>
 <figure><img src="images/play-final.png" alt="The game with a blue sky and stronger colors" loading="lazy"><figcaption>The same scene with an environment.</figcaption></figure>
-<h2>Run it without the editor</h2>
+<h2 id="run-it-without-the-editor">Run it without the editor</h2>
 <pre><code>zig build play -- ../my-game</code></pre>
 <p><kbd>F11</kbd> switches between the whole screen and a window.</p>
-<h2>Share it</h2>
+<h2 id="share-it">Share it</h2>
 <pre><code>zig build export -Dproject=../my-game -Doptimize=ReleaseFast -- ../my-game-export</code></pre>
 <p>The new folder <code>my-game-export</code> must not exist yet. It gets the game's program, your scene, and every file that the scene and <code>dependencies</code> name. Give the whole folder to someone with the same system, Windows for example, and they can play: neither Zig nor the engine is needed. <code>-Doptimize=ReleaseFast</code> makes the program fast.</p>
 <div class="warn"><p>If a file that only a script names is missing in the export, add it to <code>dependencies</code> in <code>game.json</code>. That goes for sounds, images, and scenes opened with <code>loadScene</code>.</p></div>
-<h2>Where to go now</h2>
+<h2 id="where-to-go-now">Where to go now</h2>
 <p>Take what sounds fun: <a href="tutorial-tower.html">knock down a tower</a>, add <a href="tutorial-enemy.html">an enemy</a> or <a href="tutorial-menu.html">a pause menu</a>, or put <a href="tutorial-character.html">an animated character</a> in place of the block.</p>
 </main>
+<script src="search.js"></script>
 <script src="manual.js"></script>
 </body>
 </html>

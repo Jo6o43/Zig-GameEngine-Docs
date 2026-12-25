@@ -13,7 +13,7 @@
 <h1>Components</h1>
 <p class="lead">Everything that an entity can have, with all properties.</p>
 <p>Defaults are what a component has when you add it. Vectors are X, Y, Z or red, green, blue.</p>
-<h2>Basics</h2>
+<h2 id="basics">Basics</h2>
 <h3 id="transform">transform</h3>
 <p>Where an entity is, counted from its parent. Nearly all need one.</p>
 <div class="scroll"><table>
@@ -59,7 +59,7 @@
 <tr id="health.defense"><td><code>defense</code></td><td>0</td><td>Taken off each blow</td></tr>
 <tr id="health.stays_when_dead"><td><code>stays_when_dead</code></td><td>off</td><td>At zero it stays in the scene instead of going away</td></tr>
 </table></div>
-<h2>Light and air</h2>
+<h2 id="light-and-air">Light and air</h2>
 <h3 id="directional_light">directional_light</h3>
 <p>The sun. Shines along -Z.</p>
 <div class="scroll"><table>
@@ -118,7 +118,7 @@
 <tr id="particle_emitter.alpha_start"><td><code>alpha_start</code></td><td>1</td><td>1 is solid, 0 cannot be seen</td></tr>
 <tr id="particle_emitter.alpha_end"><td><code>alpha_end</code></td><td>0</td><td>1 is solid, 0 cannot be seen</td></tr>
 </table></div>
-<h2>Physics</h2>
+<h2 id="physics">Physics</h2>
 <h3 id="box_collider">box_collider</h3>
 <p>A box.</p>
 <div class="scroll"><table>
@@ -213,7 +213,7 @@
 <tr id="wheel.damping"><td><code>damping</code></td><td>0.5</td><td>How soon it stops bouncing</td></tr>
 <tr id="wheel.grip"><td><code>grip</code></td><td>1</td><td>Of the tyre. 1 is usual</td></tr>
 </table></div>
-<h2>Models and sound</h2>
+<h2 id="models-and-sound">Models and sound</h2>
 <h3 id="animator">animator</h3>
 <p>Plays the clips of a glTF model, on it or above it.</p>
 <div class="scroll"><table>
@@ -258,7 +258,7 @@
 <tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
 <tr id="tracked.device"><td><code>device</code></td><td>head</td><td>Which part. One of <code>head</code>, <code>left_hand</code>, <code>right_hand</code>, <code>left_aim</code>, <code>right_aim</code>.</td></tr>
 </table></div>
-<h2>Copies and imports</h2>
+<h2 id="copies-and-imports">Copies and imports</h2>
 <h3 id="prefab_source">prefab_source</h3>
 <p>Makes it a pattern that scripts copy with <code>spawn</code>. It does not show itself.</p>
 <div class="scroll"><table>
@@ -296,6 +296,7 @@
 <tr id="gltf_baseline.material"><td><code>material</code></td><td>empty</td><td>As in the file</td></tr>
 </table></div>
 </main>
+<script src="search.js"></script>
 <script src="manual.js"></script>
 </body>
 </html>

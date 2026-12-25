@@ -14,14 +14,14 @@
 <p class="lead">Look around with your head, and take and throw things with your hands.</p>
 <figure><img src="images/play-vr.png" alt="Two pictures side by side, one for each eye, with a table, boxes and two blue hands" loading="lazy"><figcaption>What the two eyes see.</figcaption></figure>
 <div class="warn"><p>VR has so far been tried only with a simulated headset, not with a real one. If you have a headset, please tell us how it goes.</p></div>
-<h2>Run the example</h2>
+<h2 id="run-the-example">Run the example</h2>
 <p>Start your headset's software first: SteamVR, Meta Quest Link or Windows Mixed Reality. Then:</p>
 <pre><code>zig build play -- examples/vr-room</code></pre>
 <p>Without a headset the room shows in a window, with <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> and the mouse. To watch a simulated headset play it, use <code>zig build vr-test</code>.</p>
-<h2>Tell the project</h2>
+<h2 id="tell-the-project">Tell the project</h2>
 <p>One line in <code>game.json</code>:</p>
 <pre><code>"vr": true</code></pre>
-<h2>The player's parts</h2>
+<h2 id="the-player-s-parts">The player's parts</h2>
 <p>Three entities follow the headset and the controllers. They are children of a play space, which stands for the floor of your real room:</p>
 <pre><code>Player              character_controller, script
 └─ Play space       position 0 -0.9 0, down to the feet
@@ -29,7 +29,7 @@
    ├─ Left hand     tracked: left_hand, mesh_renderer
    └─ Right hand    tracked: right_hand, mesh_renderer</code></pre>
 <p>Give each a <strong>transform</strong> and <strong>Add tracked</strong>, then click <code>device</code> until it names the right part. That is all for looking around and seeing your hands.</p>
-<h2>Take something</h2>
+<h2 id="take-something">Take something</h2>
 <p>Each hand has this script. It holds the nearest thing with the tag <code>grab</code> while the grip is pressed:</p>
 <p class="file">scripts/hand.luau</p>
 <pre data-file="examples/vr-room/scripts/hand.luau"><code>--!strict
@@ -99,7 +99,7 @@ local box: ScriptComponent&lt;{}&gt; = {
 
 return box</code></pre>
 <p>It moves by its speed and not by its place. So it still bumps into the table, and flies on when you let go.</p>
-<h2>Kind to the stomach</h2>
+<h2 id="kind-to-the-stomach">Kind to the stomach</h2>
 <ul>
 <li>Never move the camera by yourself. Only the head may do that.</li>
 <li>Turn the player in steps, as <code>examples/vr-room/scripts/player.luau</code> does.</li>
@@ -107,6 +107,7 @@ return box</code></pre>
 </ul>
 <p>Controllers, menus and limits are in <a href="vr.html">VR</a>.</p>
 </main>
+<script src="search.js"></script>
 <script src="manual.js"></script>
 </body>
 </html>

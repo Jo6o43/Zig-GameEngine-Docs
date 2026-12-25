@@ -31,7 +31,7 @@ end</code></pre>
 <tr id="animation"><td><code>animation</code></td><td>A clip passed a moment named in the animator's <code>events</code></td><td>All</td><td><code>entity</code> with the animator, and the <code>name</code></td></tr>
 <tr id="pickup"><td><code>pickup</code></td><td>Only games in Zig send this</td><td>All</td><td><code>entity</code> and <code>other</code></td></tr>
 </table></div>
-<h2>A sound for hard landings</h2>
+<h2 id="a-sound-for-hard-landings">A sound for hard landings</h2>
 <pre><code>on_event = function(entity, _, event)
 	if event.kind == "collision_enter" and event.speed &gt; 1 then
 		entity.playSoundHere("sounds/thud.wav", math.min(1, event.speed / 8))
@@ -39,6 +39,7 @@ end</code></pre>
 end</code></pre>
 <p>An entity that lost all its health is gone before it could hear of the blow. Its last words belong in <code>on_destroy</code>, or give its <code>health</code> <code>stays_when_dead</code>.</p>
 </main>
+<script src="search.js"></script>
 <script src="manual.js"></script>
 </body>
 </html>

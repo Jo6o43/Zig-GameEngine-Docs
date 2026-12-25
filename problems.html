@@ -12,14 +12,14 @@
 <main>
 <h1>When something is wrong</h1>
 <p class="lead">What the usual troubles look like, and what helps.</p>
-<h2>It does not build</h2>
+<h2 id="it-does-not-build">It does not build</h2>
 <div class="scroll"><table>
 <tr><th>You see</th><th>Do this</th></tr>
 <tr><td>An error about the Zig version, or many strange errors</td><td>Check that <code>zig version</code> says <code>0.17.1</code>. Older and newer ones do not work</td></tr>
 <tr><td>It cannot fetch a dependency</td><td>The first build needs the internet. Try again</td></tr>
 <tr><td><code>VulkanUnavailable</code>, or no device is found</td><td>Update the driver of your graphics card. It must know Vulkan 1.3</td></tr>
 </table></div>
-<h2>I see nothing</h2>
+<h2 id="i-see-nothing">I see nothing</h2>
 <ul>
 <li>Is there an entity with a <code>camera</code>, switched to <code>active</code>? Does it look at your things? Forward is -Z.</li>
 <li>Does the thing have both a <code>transform</code> and a <code>mesh_renderer</code>?</li>
@@ -27,29 +27,30 @@
 <li>A cube stands in for a model that could not be found, and pink shows a missing material. Check the path: it starts from the folder of the scene.</li>
 <li>Does it have <code>prefab_source</code>? Patterns do not show in the game.</li>
 </ul>
-<h2>My script does nothing</h2>
+<h2 id="my-script-does-nothing">My script does nothing</h2>
 <ul>
 <li>Does the entity have a <code>transform</code> and a <code>script</code> with the right path?</li>
 <li>Does the file end with <code>return</code> and the table?</li>
 <li>Press Play and look at the toolbar. If it counts a disabled script, select the entity to read the error.</li>
 <li>Did you click in the view? Before that the game does not get your keys.</li>
 </ul>
-<h2>Things fall through the floor, or do not fall</h2>
+<h2 id="things-fall-through-the-floor-or-do-not-fall">Things fall through the floor, or do not fall</h2>
 <ul>
 <li>Both need a collider, and the one that falls needs <code>motion</code> <code>dynamic</code>. Neither may be a <code>trigger</code>.</li>
 <li>To tip over, it also needs a <code>rigid_body</code>.</li>
 </ul>
-<h2>It works here but not in the export</h2>
+<h2 id="it-works-here-but-not-in-the-export">It works here but not in the export</h2>
 <p>Files that only scripts name must stand under <code>dependencies</code> in <code>game.json</code>. Write paths with the same capital letters as the files.</p>
-<h2>It is slow</h2>
+<h2 id="it-is-slow">It is slow</h2>
 <ul>
 <li>Build with <code>-Doptimize=ReleaseFast</code>. The usual build checks everything and is many times slower.</li>
 <li>Do not search the scene or ask for paths in every step from many scripts.</li>
 <li>Lamps with <code>cast_shadow</code> cost the most of all lights.</li>
 </ul>
-<h2>Still stuck?</h2>
+<h2 id="still-stuck">Still stuck?</h2>
 <p>Open an <a href="https://github.com/Jo6o43/Zig-GameEngine/issues">issue</a> with what you did, what you expected and what the terminal said.</p>
 </main>
+<script src="search.js"></script>
 <script src="manual.js"></script>
 </body>
 </html>

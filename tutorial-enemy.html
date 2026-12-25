@@ -14,9 +14,9 @@
 <p class="lead">It walks around walls to get to you, and catching you starts the game again.</p>
 <figure><img src="images/play-chase.png" alt="A red enemy walks around wooden walls towards the player" loading="lazy"><figcaption>The red one is on its way.</figcaption></figure>
 <p>Start from the game that you made in <a href="coins.html">Get started</a>. The finished scene is <code>examples/get-started/chase.scene</code>.</p>
-<h2>Walls</h2>
+<h2 id="walls">Walls</h2>
 <p>Copy the ground a few times and make walls of the copies, 2 meters high. The enemy must have something to walk around.</p>
-<h2>The enemy</h2>
+<h2 id="the-enemy">The enemy</h2>
 <ol>
 <li><strong>New entity</strong>, named <code>Enemy</code>, with a <strong>transform</strong> far from the player, 1 meter up.</li>
 <li><strong>Add character_controller</strong> with <code>radius</code> <code>0.4</code>. It walks as the player does, and its size decides which gaps it fits through.</li>
@@ -48,7 +48,7 @@ local enemy: ScriptComponent&lt;{}&gt; = {
 }
 
 return enemy</code></pre>
-<h2>How it works</h2>
+<h2 id="how-it-works">How it works</h2>
 <ul>
 <li><code>find("Player")</code> looks for the entity with that name.</li>
 <li><code>walkTo</code> finds a way over the ground and walks it. Nothing has to be prepared: it sees the colliders that stand still.</li>
@@ -56,13 +56,14 @@ return enemy</code></pre>
 <li><code>collision_enter</code> comes when two solid things touch, and only to the scripts of those two. <code>loadScene</code> then starts the scene afresh.</li>
 </ul>
 <div class="warn"><p>The editor does not change scenes: it only shows a message when the game asks to. Try this one with <code>zig build play -- ../my-game/chase.scene</code>, or with the name that your scene has, which must also stand in the script.</p></div>
-<h2>Go on</h2>
+<h2 id="go-on">Go on</h2>
 <ul>
 <li>Let it chase only what it sees, with <a href="functions.html#canSee"><code>canSee</code></a>.</li>
 <li>Make a guard: let it walk between two places, and turn to the next one when <a href="functions.html#walkTo"><code>walkTo</code></a> says <code>"there"</code>.</li>
 <li>Give the player a <code>health</code> component, and let the enemy <a href="functions.html#damage"><code>damage</code></a> it instead.</li>
 </ul>
 </main>
+<script src="search.js"></script>
 <script src="manual.js"></script>
 </body>
 </html>

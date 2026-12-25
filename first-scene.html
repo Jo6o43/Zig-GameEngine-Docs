@@ -12,7 +12,7 @@
 <main>
 <h1>1. Your first scene</h1>
 <p class="lead">A game starts as a folder with two files. We fill it with a ground, a sun, a player and a camera.</p>
-<h2>Make the project</h2>
+<h2 id="make-the-project">Make the project</h2>
 <p>Make a folder called <code>my-game</code> beside the engine's folder, with these folders in it: <code>materials</code>, <code>scripts</code> and <code>sounds</code>. Then write a file <code>game.json</code> in it:</p>
 <pre><code>{
   "format_version": 1,
@@ -30,11 +30,11 @@
 <p class="file">materials/coin.pbr</p>
 <pre data-file="examples/get-started/materials/coin.pbr"><code>{"base_color":[1.0,0.62,0.08],"metallic":0,"roughness":0.35,"emissive":[0.5,0.25,0.02]}</code></pre>
 <p><code>base_color</code> is red, green and blue from 0 to 1. <a href="looks.html">Light and materials</a> explains the rest.</p>
-<h2>Open a new scene</h2>
+<h2 id="open-a-new-scene">Open a new scene</h2>
 <pre><code>zig build editor -- ../my-game/main.scene</code></pre>
 <p>The scene does not exist yet, so the editor starts one with a cube.</p>
 <figure><img src="images/editor-new.png" alt="The editor with a single checkered cube" loading="lazy"><figcaption>A new scene. Everything in it is an entity, and this one is called Cube.</figcaption></figure>
-<h2>The ground</h2>
+<h2 id="the-ground">The ground</h2>
 <p>We turn the cube into a floor. Select it and change it in the inspector: click a value, type, press <kbd>Enter</kbd>.</p>
 <ol>
 <li>Click <strong>Name</strong> and type <code>Ground</code>.</li>
@@ -44,14 +44,14 @@
 <li>Click <strong>Add box_collider</strong>. Without it things would fall through.</li>
 </ol>
 <figure><img src="images/editor-ground.png" alt="A wide green ground with its values in the inspector" loading="lazy"><figcaption>The ground. The collider's half extents of 0.5 are those of a cube, and grow with the scale.</figcaption></figure>
-<h2>The sun</h2>
+<h2 id="the-sun">The sun</h2>
 <ol>
 <li>Click <strong>New entity</strong> and call it <code>Sun</code>.</li>
 <li>Click <strong>Add transform</strong>, which gives it a place and a direction. Set <code>rotation_deg X</code> to <code>-50</code> and <code>Y</code> to <code>35</code>.</li>
 <li>Click <strong>Add directional_light</strong> and set <code>intensity</code> to <code>2.5</code>.</li>
 </ol>
 <p>The light shines along the entity's own forward direction, so its rotation counts and its position does not.</p>
-<h2>The player</h2>
+<h2 id="the-player">The player</h2>
 <p>The player is an entity that walks, with two others below it that go along: a body to see, and a camera.</p>
 <ol>
 <li><strong>New entity</strong>, named <code>Player</code>. <strong>Add transform</strong> and set <code>position Y</code> to <code>1</code>.</li>
@@ -60,11 +60,12 @@
 <li>Select the player again, <strong>New child</strong>, named <code>Camera</code>. <strong>Add transform</strong>: position <code>0</code>, <code>5</code>, <code>8</code> and <code>rotation_deg X</code> <code>-28</code>. <strong>Add camera</strong>.</li>
 </ol>
 <figure><img src="images/editor-camera.png" alt="The camera selected, a child of the player" loading="lazy"><figcaption>The place of a child counts from its parent: this camera is always 5 meters above the player and 8 behind.</figcaption></figure>
-<h2>Save and play</h2>
+<h2 id="save-and-play">Save and play</h2>
 <p>Press <kbd>F5</kbd> to save, then <strong>Play</strong>. You see the player through your camera. Nothing moves yet: that is what scripts are for.</p>
 <figure><img src="images/play-first.png" alt="A blue block on a green ground, seen from above and behind" loading="lazy"><figcaption>Your first scene.</figcaption></figure>
 <div class="note"><p>Stuck? The finished project is <code>examples/get-started</code> in the engine's folder. Open it beside yours and compare.</p></div>
 </main>
+<script src="search.js"></script>
 <script src="manual.js"></script>
 </body>
 </html>

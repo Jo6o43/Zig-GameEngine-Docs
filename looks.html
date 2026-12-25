@@ -12,7 +12,7 @@
 <main>
 <h1>Light and materials</h1>
 <p class="lead">What things are made of, and the light that falls on them.</p>
-<h2>Materials</h2>
+<h2 id="materials">Materials</h2>
 <p>A material is a small text file that ends in <code>.pbr</code>:</p>
 <pre><code>{
   "albedo": "materials/brick.png",
@@ -33,7 +33,7 @@
 <tr><td><code>double_sided</code></td><td>Shows the back as well</td></tr>
 </table></div>
 <p>All are optional. Paths of images start from the folder of the scene, not of the material. An image by itself also works as a material. Models bring their own: see <a href="models.html">Models and animation</a>.</p>
-<h2>Lights</h2>
+<h2 id="lights">Lights</h2>
 <div class="scroll"><table>
 <tr><th>Component</th><th>Is</th></tr>
 <tr><td><code>directional_light</code></td><td>The sun. Shines along the entity's -Z, from everywhere. One in a scene</td></tr>
@@ -41,7 +41,7 @@
 <tr><td><code>spot_light</code></td><td>A torch: a cone <code>angle_deg</code> wide along -Z, with a soft edge</td></tr>
 </table></div>
 <p>The sun casts shadows by itself. Lamps do so with <code>cast_shadow</code>, but only the four nearest at a time, so choose the important ones. A picture shows up to 128 lamps. For a night, keep the sun and set its <code>intensity</code> to 0.</p>
-<h2>Sky and air</h2>
+<h2 id="sky-and-air">Sky and air</h2>
 <p>An <code>environment</code> on any entity sets the colors of the sky, the fog, and how the whole picture looks:</p>
 <figure><img src="images/play-final.png" alt="A clear day with a blue horizon" loading="lazy"><figcaption><code>saturation</code> 1.4 and a thin blue fog.</figcaption></figure>
 <ul>
@@ -50,11 +50,12 @@
 <li><code>exposure</code> makes everything brighter or darker, <code>bloom</code> lets bright things glow, and <code>vignette</code> darkens the corners. These and <code>saturation</code> need HDR, which <kbd>H</kbd> switches in the editor.</li>
 </ul>
 <p>Scripts change all of it with <code>setEnvironment</code>, for a sunset or a poison cloud. Like all with a script, the entity then needs a <code>transform</code> too.</p>
-<h2>Sparks and smoke</h2>
+<h2 id="sparks-and-smoke">Sparks and smoke</h2>
 <p>A <code>particle_emitter</code> throws small dots: <code>rate</code> of them a second, or some at once with <code>burst</code> from a script. Let <code>alpha_end</code> be 0 so that they fade, and point <code>gravity</code> up for smoke.</p>
-<h2>Change it while playing</h2>
+<h2 id="change-it-while-playing">Change it while playing</h2>
 <p><code>setTint</code> colors an entity and all below it, <code>setVisible</code> hides them, <code>setLight</code> changes a lamp, and <code>flash</code> makes a light that fades by itself.</p>
 </main>
+<script src="search.js"></script>
 <script src="manual.js"></script>
 </body>
 </html>

@@ -13,7 +13,7 @@
 <h1>3. Coins, score and sound</h1>
 <p class="lead">Things to collect, a count on the screen, and a sound for each.</p>
 <figure><img src="images/play-coins.png" alt="The player among golden coins, with &quot;Coins: 0/6&quot; at the top left" loading="lazy"><figcaption>What we are after.</figcaption></figure>
-<h2>One coin</h2>
+<h2 id="one-coin">One coin</h2>
 <ol>
 <li><strong>New entity</strong>, named <code>Coin</code>. <strong>Add transform</strong>: position <code>-4</code>, <code>0.7</code>, <code>0</code>, scale <code>0.5</code>, <code>0.5</code>, <code>0.12</code>.</li>
 <li><strong>Add mesh_renderer</strong>, with <code>builtin:cube</code> and <code>materials/coin.pbr</code>.</li>
@@ -44,9 +44,9 @@ local coin: ScriptComponent&lt;{}&gt; = {
 
 return coin</code></pre>
 <p>Every script hears about every trigger, so the coin first checks that the event is its own: <code>event.entity == entity.id</code>. <code>event.other</code> is who touched it. The coin sends them a message and leaves the game.</p>
-<h2>More coins</h2>
+<h2 id="more-coins">More coins</h2>
 <p>Select the coin, press <kbd>Ctrl</kbd>+<kbd>D</kbd> and drag the copy somewhere else. Make as many as you like, one of them on the step.</p>
-<h2>Count them</h2>
+<h2 id="count-them">Count them</h2>
 <p>The player hears the message and counts. This is the whole <code>scripts/player.luau</code> now:</p>
 <p class="file">scripts/player.luau</p>
 <pre data-file="examples/get-started/scripts/player.luau"><code>--!strict
@@ -89,11 +89,12 @@ local player: ScriptComponent&lt;{}&gt; = {
 
 return player</code></pre>
 <p><code>drawText</code> shows a text for one picture, so <code>on_update</code> draws it again each time. Its place goes from 0 to 1 across the screen, whatever its size, and the next number is how tall the letters are.</p>
-<h2>Sounds</h2>
+<h2 id="sounds">Sounds</h2>
 <p>Copy <code>coin.wav</code> and <code>win.wav</code> from <code>examples/get-started/sounds</code> into your <code>sounds</code> folder, or use WAV files of your own. As only a script names them, tell the project about them in <code>game.json</code>, so that they go along when you share the game:</p>
 <pre><code>"dependencies": ["sounds/coin.wav", "sounds/win.wav"]</code></pre>
 <p>Play, and collect them all. That is a game!</p>
 </main>
+<script src="search.js"></script>
 <script src="manual.js"></script>
 </body>
 </html>

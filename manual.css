@@ -16,6 +16,9 @@ a:hover { text-decoration: underline; }
 nav { width: 17rem; flex: none; background: var(--panel); border-right: 1px solid var(--line); padding: 1.2rem 1rem 3rem; height: 100vh; position: sticky; top: 0; overflow-y: auto; font-size: .93rem; }
 nav .home { font-weight: 700; font-size: 1.05rem; color: var(--text); display: block; margin-bottom: .8rem; }
 nav input { width: 100%; padding: .45rem .6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); font: inherit; margin-bottom: .6rem; }
+nav .results { border-bottom: 1px solid var(--line); padding-bottom: .6rem; }
+nav .results a { overflow-wrap: anywhere; }
+nav .results small { display: block; color: var(--soft); line-height: 1.2; }
 nav h2 { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); margin: 1.2rem 0 .3rem; border: 0; padding: 0; }
 nav ul { list-style: none; margin: 0; padding: 0; }
 nav li a { display: block; padding: .2rem .6rem; border-radius: 5px; color: var(--text); }
@@ -61,7 +64,7 @@ pre:hover .copy, .copy:focus { opacity: 1; }
   nav { width: auto; height: auto; position: static; border-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
   nav .home { margin: 0; }
   nav .home::after { content: " \2630"; float: right; }
-  nav:not(.open) section, nav:not(.open) input { display: none; }
+  nav:not(.open) section, nav:not(.open) input, nav:not(.open) .results { display: none; }
   main { padding: 1.4rem 1.1rem 4rem; }
 }
 td:first-child > code:only-child { white-space: nowrap; overflow-wrap: normal; }

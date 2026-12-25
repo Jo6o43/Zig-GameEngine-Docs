@@ -13,7 +13,7 @@
 <h1>A pause menu</h1>
 <p class="lead">Buttons, a volume slider, and a setting that is still there tomorrow.</p>
 <figure><img src="images/play-menu.png" alt="A dark screen with the title Paused, a Continue button, a volume slider and a Quit button" loading="lazy"><figcaption>The menu over the paused game.</figcaption></figure>
-<h2>Put it in</h2>
+<h2 id="put-it-in">Put it in</h2>
 <p>A menu is a script like any other. Make a <strong>New entity</strong> called <code>Menu</code>, <strong>Add transform</strong>, which all with a script need, and <strong>Add script</strong> with <code>scripts/menu.luau</code>:</p>
 <p class="file">scripts/menu.luau</p>
 <pre data-file="examples/get-started/scripts/menu.luau"><code>--!strict
@@ -57,7 +57,7 @@ local menu: ScriptComponent&lt;{}&gt; = {
 }
 
 return menu</code></pre>
-<h2>How it works</h2>
+<h2 id="how-it-works">How it works</h2>
 <ul>
 <li>There are no menu objects. <code>on_update</code> draws the menu again for each picture, for as long as <code>open</code> is true.</li>
 <li><code>button</code> draws a button and is true in the moment it is clicked. The four numbers are its left, top, width and height, as parts of the screen.</li>
@@ -69,6 +69,7 @@ return menu</code></pre>
 <div class="note"><p>Without such a script <kbd>Escape</kbd> leaves the game. As soon as a script asks for that key, it belongs to the script, so give players a button that calls <code>quit</code>.</p></div>
 <div class="warn"><p>In the editor <kbd>Escape</kbd> also takes the mouse back from the game, and what is saved is forgotten on Stop. To see it as players do, give <code>play</code> the folder: <code>zig build play -- ../my-game</code>. A single <code>.scene</code> keeps no saves either.</p></div>
 </main>
+<script src="search.js"></script>
 <script src="manual.js"></script>
 </body>
 </html>
