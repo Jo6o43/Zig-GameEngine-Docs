@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VR - Zig engine manual</title>
+<meta name="description" content="Show a game in a headset, and use both hands in it.">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<nav aria-label="Manual"><a href="index.html">Zig engine manual</a></nav>
+<main>
+<h1>VR</h1>
+<p class="lead">Show a game in a headset, and use both hands in it.</p>
+<div class="warn"><p>VR works with headsets on a PC through OpenXR. It has been tried with a simulated headset only, <strong>not yet with a real one</strong>.</p></div>
+<figure><img src="images/play-vr.png" alt="The VR room seen by the left and the right eye" loading="lazy"><figcaption>examples/vr-room, as the simulated headset sees it.</figcaption></figure>
+<h2>Switch it on</h2>
+<p>Write <code>"vr": true</code> into <code>game.json</code>, or try any game with:</p>
+<pre><code>zig build play -- examples/orb-run --vr</code></pre>
+<p>Without a headset the game shows in its window as always, and <code>--flat</code> asks for that.</p>
+<h2>Follow the player</h2>
+<p>The <code>tracked</code> component moves an entity with a part of the headset: <code>head</code>, <code>left_hand</code> and <code>right_hand</code>, or <code>left_aim</code> and <code>right_aim</code>, which point where the controller points. Put them under one entity that stands for the floor, and the camera on the head. <a href="tutorial-vr.html">A room in VR</a> shows how.</p>
+<p>In a game without <code>tracked</code> parts, the player sits where the camera is and can look around.</p>
+<h2>Controllers</h2>
+<div class="scroll"><table>
+<tr><th>On the controller</th><th>In a script</th></tr>
+<tr><td>Trigger</td><td><code>axis("left_trigger")</code>, <code>axis("right_trigger")</code></td></tr>
+<tr><td>Grip</td><td><code>pad_lb</code>, <code>pad_rb</code></td></tr>
+<tr><td>Stick</td><td><code>left_x</code>, <code>left_y</code>, <code>right_x</code>, <code>right_y</code>; pressed: <code>pad_ls</code>, <code>pad_rs</code></td></tr>
+<tr><td>X and Y, A and B</td><td><code>pad_x</code>, <code>pad_y</code>, <code>pad_a</code>, <code>pad_b</code></td></tr>
+<tr><td>Menu</td><td><code>pad_start</code></td></tr>
+</table></div>
+<p><code>entity.vibrate("right", 0.5, 0.1)</code> shakes one, and <code>entity.inVr()</code> tells whether there is a headset.</p>
+<h2>Texts and menus</h2>
+<p>They show on a panel 2 meters ahead. While <code>showCursor</code> is on, the panel stands still, a controller points at it, and its trigger clicks.</p>
+<h2>Keep it fast</h2>
+<p>A headset wants 72 to 120 pictures a second, for each eye. Use few lamps with shadows and simple models, and export with <code>-Doptimize=ReleaseFast</code>.</p>
+<h2>What it cannot do yet</h2>
+<ul>
+<li>Run on a headset by itself, without a PC.</li>
+<li>Follow bare hands, or show the real room.</li>
+<li>Show the editor in the headset.</li>
+<li>Take the character along when the player walks through the real room.</li>
+</ul>
+<p>More, also for games in Zig, is in the wiki's <a href="../wiki/vr.md">VR page</a>.</p>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>

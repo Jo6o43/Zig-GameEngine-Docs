@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Your first script - Zig engine manual</title>
+<meta name="description" content="A script gives an entity something to do. This one makes the player walk and jump.">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<nav aria-label="Manual"><a href="index.html">Zig engine manual</a></nav>
+<main>
+<h1>2. Your first script</h1>
+<p class="lead">A script gives an entity something to do. This one makes the player walk and jump.</p>
+<h2>Write it</h2>
+<p>Make a file <code>scripts/player.luau</code> in your project:</p>
+<pre><code>--!strict
+-- Walks and jumps.
+local SPEED, JUMP = 5, 6
+
+local player: ScriptComponent&lt;{}&gt; = {
+	on_fixed_update = function(entity)
+		local x, z = 0, 0
+		if entity.keyDown("a") then x -= 1 end
+		if entity.keyDown("d") then x += 1 end
+		if entity.keyDown("w") then z -= 1 end
+		if entity.keyDown("s") then z += 1 end
+		entity.moveCharacter(x * SPEED, z * SPEED)
+		if entity.keyPressed("space") then
+			entity.jump(JUMP)
+		end
+	end,
+}
+
+return player</code></pre>
+<h2>Give it to the player</h2>
+<ol>
+<li>Select <code>Player</code> in the editor.</li>
+<li>Click <strong>Add script</strong>, at the end of the inspector's list.</li>
+<li>Set <code>script</code> to <code>scripts/player.luau</code>.</li>
+<li>Press <kbd>F5</kbd>, then <strong>Play</strong>, and click in the view.</li>
+</ol>
+<p>Walk with <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> and jump with <kbd>Space</kbd>.</p>
+<h2>What it says</h2>
+<p>Scripts are written in <a href="https://luau.org">Luau</a>, a small language that grew out of Lua. A script returns a table of functions, and the engine calls each at its time:</p>
+<ul>
+<li><code>on_fixed_update</code> runs 60 times a second, in step with physics. Movement belongs here.</li>
+<li><code>on_update</code> runs once for each picture on screen. Texts and anything to look at belong here.</li>
+<li><code>on_event</code> runs when something happened, such as a touch.</li>
+</ul>
+<p><code>entity</code> is the one that has the script, here the player. <code>keyDown</code> is true for as long as a key is held, and <code>keyPressed</code> only once for each press. <code>moveCharacter</code> takes a speed in meters per second to the right (X) and towards you (Z), so <kbd>W</kbd> is a negative Z.</p>
+<h2>Try things</h2>
+<p>Change <code>SPEED</code> to <code>10</code> while the game plays in the editor and save the file: the script loads again without a restart. If you make a mistake, the inspector shows what is wrong and in which line.</p>
+<div class="note"><p>A place higher up makes the jump worth more. Copy the ground with <kbd>Ctrl</kbd>+<kbd>D</kbd>, name it <code>Step</code>, and give it position <code>4</code>, <code>0.5</code>, <code>-4</code> and scale <code>4</code>, <code>1</code>, <code>4</code>.</p></div>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scenes and entities - Zig engine manual</title>
+<meta name="description" content="A scene is a list of entities. An entity is a name with components, and the components make it what it is.">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<nav aria-label="Manual"><a href="index.html">Zig engine manual</a></nav>
+<main>
+<h1>Scenes and entities</h1>
+<p class="lead">A scene is a list of entities. An entity is a name with components, and the components make it what it is.</p>
+<h2>Entities and components</h2>
+<p>An entity by itself is nothing but a name. With a <code>transform</code> it has a place. With a <code>mesh_renderer</code> it can be seen. With a <code>box_collider</code> things bump into it, and with a <code>script</code> it does something. <a href="components.html">Components</a> lists them all. An entity has at most one of each kind.</p>
+<h2>Parents and children</h2>
+<p>An entity can belong to another, its parent. Its transform then counts from the parent's: it moves, turns and grows along. Make one with <strong>New child</strong>, or drag a row of the hierarchy onto another. When you delete a parent in the editor, its children move up; when a script removes one, they go too.</p>
+<h2>Place, turn and scale</h2>
+<ul>
+<li><strong>X</strong> goes right, <strong>Y</strong> goes up, and <strong>Z</strong> comes towards you. Forward is therefore -Z, for cameras and lights too.</li>
+<li>One unit is one meter.</li>
+<li><code>rotation_deg</code> is in degrees around X, Y and Z. Positive X looks up, and positive Y turns left.</li>
+</ul>
+<h2>Prefabs: one thing, many copies</h2>
+<p>Give an entity the component <code>prefab_source</code>, and it becomes a pattern. It no longer shows in the game, but scripts can make copies of it, with all that is below it:</p>
+<pre><code>local ball = entity.find("Ball")
+if ball then
+	entity.spawn(ball, x, y, z)
+end</code></pre>
+<p><code>entity.despawn(id)</code> removes an entity and all below it. Both happen after the running callback. In the editor, <strong>Instantiate selection</strong> places copies by hand that can follow later changes of the pattern.</p>
+<h2>Several scenes</h2>
+<p>A game may have a scene for the title, one for each level, and so on. All lie in one folder. <code>entity.loadScene("level2.scene")</code> changes to another once it has loaded, and until then the first keeps running. List them under <code>dependencies</code> in <code>game.json</code>. To carry something over, use <a href="interface.html#save"><code>save</code> and <code>load</code></a>.</p>
+<h2>The file</h2>
+<p>A <code>.scene</code> file is plain text, one line for each value, so it works well with Git. See <a href="files.html#scene">Files and commands</a>.</p>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An animated character - Zig engine manual</title>
+<meta name="description" content="A model with a skeleton takes the place of the blue block, and runs when you do.">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<nav aria-label="Manual"><a href="index.html">Zig engine manual</a></nav>
+<main>
+<h1>An animated character</h1>
+<p class="lead">A model with a skeleton takes the place of the blue block, and runs when you do.</p>
+<figure><img src="images/play-character.png" alt="A small blue robot on the field" loading="lazy"><figcaption>The block has arms and legs now.</figcaption></figure>
+<p>The finished scene is <code>examples/get-started/character.scene</code>.</p>
+<h2>The model</h2>
+<p>Models come as glTF files, <code>.glb</code> or <code>.gltf</code>, which Blender writes with <em>File, Export, glTF 2.0</em>. The clips of its actions go along. Here we use a robot that is already made: copy <code>examples/get-started/models/robot.glb</code> into a folder <code>models</code> of your project. It has the clips <code>idle</code>, <code>run</code> and <code>jump</code>.</p>
+<h2>Put it on the player</h2>
+<ol>
+<li>Select <code>Body</code>, the child of the player, and call it <code>Robot</code>.</li>
+<li>Its feet are at the model's origin, so set <code>position Y</code> to <code>-0.9</code>, half the player's height down. Set all of its scale to <code>1</code>.</li>
+<li>Under <strong>mesh_renderer</strong>, set <code>mesh</code> to <code>models/robot.glb#0/0</code>, the first part of the file's first mesh, and <code>material</code> to <code>models/robot.glb#0</code>, its first material.</li>
+<li><strong>Add animator</strong> and set <code>clip</code> to <code>idle</code>.</li>
+<li><strong>Add script</strong>, with <code>scripts/robot.luau</code>.</li>
+</ol>
+<p class="file">scripts/robot.luau</p>
+<pre data-file="examples/get-started/scripts/robot.luau"><code>--!strict
+-- Runs or stands by how fast the player moves, and turns where they go.
+local last_x, last_z = 0, 0
+local heading, speed = 0, 0
+
+local robot: ScriptComponent&lt;{}&gt; = {
+	on_update = function(entity, _, dt)
+		if dt == 0 then return end -- paused
+		local x, _, z = entity.getWorldPosition()
+		local dx, dz = x - last_x, z - last_z
+		last_x, last_z = x, z
+
+		local now = math.sqrt(dx * dx + dz * dz) / dt
+		speed += (now - speed) * math.min(1, 10 * dt)
+		entity.blendAnimations({ idle = 0, run = 4 }, speed)
+
+		if now &gt; 0.5 then
+			local wanted = math.deg(math.atan2(dx, dz))
+			local turn = (wanted - heading + 180) % 360 - 180
+			heading += turn * math.min(1, 12 * dt)
+			entity.setRotation(0, heading, 0)
+		end
+	end,
+}
+
+return robot</code></pre>
+<h2>How it works</h2>
+<ul>
+<li>The robot is moved by its parent, so the script measures how fast it goes.</li>
+<li><code>blendAnimations({ idle = 0, run = 4 }, speed)</code> shows <code>idle</code> when standing, <code>run</code> from 4 meters per second, and a mix in between.</li>
+<li>Only the robot turns, not the player. Otherwise the camera would swing around with it.</li>
+</ul>
+<div class="note"><p>The editor shows the model in the pose of its file. Press Play to see it move.</p></div>
+<h2>Bigger models</h2>
+<p>For a model of many parts, click its file in the assets: the editor adds all of it to the scene and can update it later when the file changes. Put the <code>animator</code> on the entity above the parts.</p>
+<h2>Go on</h2>
+<p><a href="models.html">Models and animation</a> shows jumps and attacks with an animation file, clips for only the upper body, things in a hand, and ragdolls.</p>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>

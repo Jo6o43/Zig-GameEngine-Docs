@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install and run - Zig engine manual</title>
+<meta name="description" content="Two things to install, one command to see a game run.">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<nav aria-label="Manual"><a href="index.html">Zig engine manual</a></nav>
+<main>
+<h1>Install and run</h1>
+<p class="lead">Two things to install, one command to see a game run.</p>
+<h2>What you need</h2>
+<ul>
+<li><strong>Windows 10 or 11</strong>, or Linux. The engine is tried mostly on Windows.</li>
+<li>A graphics card and driver with <strong>Vulkan 1.3</strong>. Most cards since 2016 have it once the driver is up to date.</li>
+<li><strong>Zig 0.17.1</strong>, exactly this version, from <a href="https://ziglang.org/download/">ziglang.org</a>. Unpack it and add its folder to your <code>PATH</code>.</li>
+<li><strong>Git</strong>, to download the engine.</li>
+<li>A text editor for scripts. Any will do.</li>
+</ul>
+<p>Check Zig in a terminal:</p>
+<pre><code>zig version</code></pre>
+<p>It should answer <code>0.17.1</code>.</p>
+<h2>Get the engine</h2>
+<pre><code>git clone https://github.com/Jo6o43/Zig-GameEngine.git
+cd Zig-GameEngine</code></pre>
+<h2>Run a game</h2>
+<pre><code>zig build play -- examples/get-started</code></pre>
+<p>The first time, this downloads and compiles everything, which takes some minutes. Later runs start at once. Walk with <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>, jump with <kbd>Space</kbd>, collect the coins, and leave with <kbd>Escape</kbd>.</p>
+<figure><img src="images/play-final.png" alt="A blue player on a green field with golden coins" loading="lazy"><figcaption>The example that you will build yourself in the next pages.</figcaption></figure>
+<h2>Open the editor</h2>
+<pre><code>zig build editor -- examples/get-started/main.scene</code></pre>
+<p>Press <strong>Play</strong> at the top left to run the game inside the editor, and <strong>Stop</strong> to go back.</p>
+<div class="note"><p>Run every command of this manual from the engine's folder. If something fails, look at <a href="problems.html">When something is wrong</a>.</p></div>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>

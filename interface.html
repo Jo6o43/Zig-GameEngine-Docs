@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text, menus and saves - Zig engine manual</title>
+<meta name="description" content="What stands on the screen is drawn again for every picture, by a script.">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<nav aria-label="Manual"><a href="index.html">Zig engine manual</a></nav>
+<main>
+<h1>Text, menus and saves</h1>
+<p class="lead">What stands on the screen is drawn again for every picture, by a script.</p>
+<h2>Places on the screen</h2>
+<p>All numbers are parts of the screen: <code>0, 0</code> is the top left corner, <code>1, 1</code> the bottom right one and <code>0.5, 0.5</code> the middle. So it fits every window.</p>
+<h2>Text and pictures</h2>
+<pre><code>on_update = function(entity)
+	entity.drawRect(0.02, 0.02, 0.2, 0.08, 0, 0, 0, 0.5)
+	entity.drawText("Lives: 3", 0.04, 0.04, 0.05)
+	entity.drawImage("images/heart.png", 0.24, 0.03, 0.04, 0.06)
+end</code></pre>
+<p><code>drawText</code> takes the text, its place, its size, then <code>0</code>, <code>0.5</code> or <code>1</code> to put its left end, middle or right end there, and at last a color.</p>
+<h2>A name over a head</h2>
+<pre><code>local x, y, z = entity.getWorldPosition()
+local sx, sy = entity.toScreen(x, y + 1.2, z)
+if sx and sy then
+	entity.drawText(entity.name, sx, sy, 0.03, 0.5)
+end</code></pre>
+<h2>Buttons and sliders</h2>
+<p><code>button</code> draws one and tells whether it was clicked. <code>slider</code> gives back the value chosen. Both work with the mouse, the arrow keys and a gamepad. <a href="tutorial-menu.html">A pause menu</a> uses both.</p>
+<h2 id="save">Saves</h2>
+<pre><code>entity.save("best", 42)
+local best = entity.load("best")   -- nil the first time</code></pre>
+<p>Numbers, texts and yes or no can be saved. In a project played by its folder, <code>zig build play -- ../my-game</code>, and in an exported game they stay between scenes and between runs. The file is <code>save.json</code> under the name in <code>game.json</code>: in <code>%LOCALAPPDATA%</code> on Windows, in <code>~/.local/share</code>, or <code>$XDG_DATA_HOME</code>, on Linux. The editor forgets saves on Stop, and a single <code>.scene</code> given to <code>play</code> forgets them when it ends.</p>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics - Zig engine manual</title>
+<meta name="description" content="Things fall, bump, roll and hang. You say what shape they have, and which of them move.">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<nav aria-label="Manual"><a href="index.html">Zig engine manual</a></nav>
+<main>
+<h1>Physics</h1>
+<p class="lead">Things fall, bump, roll and hang. You say what shape they have, and which of them move.</p>
+<h2>Shapes</h2>
+<p>An entity takes part in physics once it has one collider:</p>
+<div class="scroll"><table>
+<tr><th>Component</th><th>Shape</th></tr>
+<tr><td><code>box_collider</code></td><td>A box. <code>half_extents</code> are half its size, times the entity's scale</td></tr>
+<tr><td><code>sphere_collider</code></td><td>A ball</td></tr>
+<tr><td><code>capsule_collider</code></td><td>A post with round ends, upright</td></tr>
+<tr><td><code>mesh_collider</code></td><td>The very triangles of a model, for the ground and buildings. If it moves, switch <code>convex</code> on, which wraps it up tightly</td></tr>
+<tr><td><code>character_controller</code></td><td>Someone who walks, climbs steps and does not fall over</td></tr>
+</table></div>
+<h2>What moves</h2>
+<ul>
+<li><code>motion</code> <strong>static</strong>: stands still, such as floors and walls. A script may move it in <code>on_fixed_update</code>, and it then pushes and carries what it touches, as a lift does.</li>
+<li><code>motion</code> <strong>dynamic</strong>: falls and is pushed. Add a <code>rigid_body</code> so that it can also turn, and to choose its mass, friction and bounce.</li>
+<li><code>trigger</code>: stops nothing and only <a href="events.html#trigger_enter">reports who comes in and leaves</a>. Good for coins, doors and finish lines.</li>
+</ul>
+<p>Physics owns the place of what is dynamic. Change its speed with <code>setVelocity</code> or <code>applyImpulse</code>, or put it elsewhere with <code>teleport</code>, but not with <code>setPosition</code>.</p>
+<h2>Characters</h2>
+<p><code>moveCharacter(x, z)</code> walks at a speed until told otherwise, <code>jump(speed)</code> takes off if it stands on something, and <code>isGrounded()</code> tells whether it does. <code>step_height</code> and <code>max_slope_deg</code> say what it climbs.</p>
+<h2>Asking the world</h2>
+<div class="scroll"><table>
+<tr><th>Question</th><th>Function</th></tr>
+<tr><td>What is in this direction?</td><td><code>raycast</code></td></tr>
+<tr><td>What does the player look at?</td><td><code>pick</code></td></tr>
+<tr><td>Who is near?</td><td><code>findNear</code></td></tr>
+<tr><td>Can it see that one?</td><td><code>canSee</code></td></tr>
+<tr><td>How do I get there?</td><td><code>walkTo</code> goes, <code>findPath</code> only tells the way</td></tr>
+</table></div>
+<h2>Joints</h2>
+<p>A <code>joint</code> holds an entity to the nearest body above it in the hierarchy, or to the world if there is none:</p>
+<div class="scroll"><table>
+<tr><th><code>type</code></th><th>Lets it</th><th>Example</th></tr>
+<tr><td><code>fixed</code></td><td>Do nothing by itself</td><td>A sign on a post</td></tr>
+<tr><td><code>point</code></td><td>Turn every way around <code>anchor</code></td><td>A chain</td></tr>
+<tr><td><code>hinge</code></td><td>Turn about <code>axis</code></td><td>A door, a wheel</td></tr>
+<tr><td><code>slider</code></td><td>Slide along <code>axis</code></td><td>A drawer</td></tr>
+<tr><td><code>distance</code></td><td>Do all but come nearer or go away</td><td>A pendulum</td></tr>
+</table></div>
+<p>With <code>limited</code> on, <code>min</code> and <code>max</code> bound the movement. A hinge or slider with a <code>motor_force</code> moves by itself, and <code>setMotor</code> changes its speed.</p>
+<h2>Vehicles</h2>
+<p>Give a dynamic box with a <code>rigid_body</code> the component <code>vehicle</code>, and four children the component <code>wheel</code>. Set <code>driven</code> on the wheels that the engine turns and <code>steer_deg</code> on those that steer. It drives along -Z:</p>
+<pre><code>entity.drive(forward, steer, handbrake)</code></pre>
+<p>Set the <code>mass</code> too: the usual torques fit a car of about 1500 kg. If it rolls over in bends, lower its <code>center_of_mass</code>. A small one is in <code>examples/playground</code>, driven with the arrow keys.</p>
+<h2>Good to know</h2>
+<ul>
+<li>Scale a collider's entity evenly unless it is a box.</li>
+<li>Very fast small things can pass through thin walls. Make walls thicker.</li>
+<li>Characters and ragdolls are not pushed by <code>explode</code>, which also goes through walls.</li>
+</ul>
+<p>All the details are in the wiki's <a href="../wiki/world-gameplay.md#scene-physics">Scene physics</a>.</p>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>

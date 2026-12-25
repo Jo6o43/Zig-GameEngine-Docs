@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Input - Zig engine manual</title>
+<meta name="description" content="Keys, the mouse and a gamepad, asked for by name.">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<nav aria-label="Manual"><a href="index.html">Zig engine manual</a></nav>
+<main>
+<h1>Input</h1>
+<p class="lead">Keys, the mouse and a gamepad, asked for by name.</p>
+<h2>Held or pressed</h2>
+<p><code>entity.keyDown("w")</code> is true for as long as the key is held: for walking. <code>entity.keyPressed("space")</code> is true once for each press: for jumping. Ask in <code>on_fixed_update</code> for what moves, and in <code>on_update</code> for menus.</p>
+<h2>Names</h2>
+<div class="scroll"><table>
+<tr><th>Device</th><th>Names</th></tr>
+<tr><td>Letters and digits</td><td><code>a</code> to <code>z</code>, <code>0</code> to <code>9</code></td></tr>
+<tr><td>Other keys</td><td><code>space</code> <code>enter</code> <code>escape</code> <code>tab</code> <code>backspace</code> <code>left</code> <code>right</code> <code>up</code> <code>down</code> <code>shift</code> <code>ctrl</code> <code>alt</code></td></tr>
+<tr><td>Mouse</td><td><code>mouse_left</code> <code>mouse_right</code> <code>mouse_middle</code></td></tr>
+<tr><td>Gamepad</td><td><code>pad_a</code> <code>pad_b</code> <code>pad_x</code> <code>pad_y</code> <code>pad_lb</code> <code>pad_rb</code> <code>pad_back</code> <code>pad_start</code> <code>pad_ls</code> <code>pad_rs</code> <code>pad_up</code> <code>pad_right</code> <code>pad_down</code> <code>pad_left</code></td></tr>
+</table></div>
+<h2>Axes</h2>
+<p><code>entity.axis(name)</code> gives a number:</p>
+<div class="scroll"><table>
+<tr><th>Name</th><th>Gives</th></tr>
+<tr><td><code>mouse_x</code>, <code>mouse_y</code></td><td>Pixels that the mouse moved, right and down</td></tr>
+<tr><td><code>left_x</code>, <code>left_y</code>, <code>right_x</code>, <code>right_y</code></td><td>Sticks, from -1 to 1, right and down</td></tr>
+<tr><td><code>left_trigger</code>, <code>right_trigger</code></td><td>From 0 to 1</td></tr>
+</table></div>
+<h2>Keyboard and gamepad together</h2>
+<pre><code>local x = entity.axis("left_x")
+if entity.keyDown("a") then x -= 1 end
+if entity.keyDown("d") then x += 1 end
+x = math.clamp(x, -1, 1)</code></pre>
+<h2>Look with the mouse</h2>
+<pre><code>local yaw, pitch = 0, 0
+-- in on_update of the camera:
+yaw -= entity.axis("mouse_x") * 0.12
+pitch = math.clamp(pitch - entity.axis("mouse_y") * 0.12, -85, 85)
+entity.setRotation(pitch, yaw, 0)</code></pre>
+<h2>The cursor</h2>
+<p>The game keeps the mouse to itself. <code>entity.showCursor(true)</code> frees it for menus, and <code>entity.cursor()</code> then tells where it is, from 0 to 1 across the screen. <code>entity.pick(x, y, distance)</code> finds what lies below it in the world.</p>
+<p>VR controllers answer as a gamepad does: see <a href="vr.html">VR</a>.</p>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>

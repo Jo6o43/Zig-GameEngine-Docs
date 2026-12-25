@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound - Zig engine manual</title>
+<meta name="description" content="Effects from scripts, and things in the scene that sound by themselves.">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<nav aria-label="Manual"><a href="index.html">Zig engine manual</a></nav>
+<main>
+<h1>Sound</h1>
+<p class="lead">Effects from scripts, and things in the scene that sound by themselves.</p>
+<h2>One sound, now</h2>
+<pre><code>entity.playSound("sounds/win.wav")            -- everywhere the same
+entity.playSoundHere("sounds/step.wav", 0.4)  -- from where the entity is</code></pre>
+<p>The second number is how loud, 1 by default. A third is how fast it plays, from 0.5 to 2, and so how high. A little chance in it keeps steps from sounding all alike:</p>
+<pre><code>entity.playSoundHere("sounds/step.wav", 0.4, 0.9 + math.random() * 0.2)</code></pre>
+<h2>Sounds that go on</h2>
+<p>For a stream, an engine or music, add an <code>audio_source</code> to an entity and name the file in <code>sound</code>. With <code>spatial</code> it gets louder as you come near, up to <code>range</code> meters away. Without it, it sounds the same everywhere, which suits music. <code>setSound(gain, pitch)</code> changes it while it plays.</p>
+<h2>How loud everything is</h2>
+<p><code>setVolume</code> goes from 0 to 1 for the whole game. <a href="tutorial-menu.html">A pause menu</a> has a slider for it.</p>
+<h2>Files</h2>
+<p>Sounds are WAV files. Those that only scripts name belong under <code>dependencies</code> in <code>game.json</code>. Up to 24 entities with an <code>audio_source</code> play at once.</p>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>

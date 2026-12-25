@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Components - Zig engine manual</title>
+<meta name="description" content="Everything that an entity can have, with all properties.">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<nav aria-label="Manual"><a href="index.html">Zig engine manual</a></nav>
+<main>
+<h1>Components</h1>
+<p class="lead">Everything that an entity can have, with all properties.</p>
+<p>Defaults are what a component has when you add it. Vectors are X, Y, Z or red, green, blue.</p>
+<h2>Basics</h2>
+<h3 id="transform">transform</h3>
+<p>Where an entity is, counted from its parent. Nearly all need one.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="transform.position"><td><code>position</code></td><td>0, 0, 0</td><td>Meters to the right, up, and towards you</td></tr>
+<tr id="transform.rotation_deg"><td><code>rotation_deg</code></td><td>0, 0, 0</td><td>Degrees around X, Y and Z</td></tr>
+<tr id="transform.scale"><td><code>scale</code></td><td>1, 1, 1</td><td>How much bigger than made</td></tr>
+</table></div>
+<h3 id="mesh_renderer">mesh_renderer</h3>
+<p>Something to see.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="mesh_renderer.mesh"><td><code>mesh</code></td><td>empty</td><td><code>builtin:cube</code>, an OBJ file, or a part of a glTF file such as <code>models/robot.glb#0/0</code></td></tr>
+<tr id="mesh_renderer.material"><td><code>material</code></td><td>empty</td><td>A <code>.pbr</code> file, an image, or a material of a glTF file such as <code>models/robot.glb#0</code></td></tr>
+<tr id="mesh_renderer.cast_shadow"><td><code>cast_shadow</code></td><td>on</td><td>Whether it throws a shadow</td></tr>
+</table></div>
+<h3 id="script">script</h3>
+<p>What it does. Values that a script exports show here as further properties.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="script.script"><td><code>script</code></td><td>empty</td><td>A <code>.luau</code> file</td></tr>
+</table></div>
+<h3 id="camera">camera</h3>
+<p>The eyes of the player. The first active one counts. Looks along -Z.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="camera.fov_deg"><td><code>fov_deg</code></td><td>60</td><td>How wide it sees from top to bottom, in degrees</td></tr>
+<tr id="camera.near"><td><code>near</code></td><td>0.1</td><td>Nearer and farther than this, in meters, nothing shows</td></tr>
+<tr id="camera.far"><td><code>far</code></td><td>200</td><td>Nearer and farther than this, in meters, nothing shows</td></tr>
+<tr id="camera.active"><td><code>active</code></td><td>on</td><td>Whether it may be used</td></tr>
+</table></div>
+<h3 id="tags">tags</h3>
+<p>Words for scripts to find it by.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="tags.names"><td><code>names</code></td><td>empty</td><td>Separated by commas. <code>enemy.flying</code> is also found as <code>enemy</code></td></tr>
+</table></div>
+<h3 id="health">health</h3>
+<p>Points that <code>damage</code> takes away.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="health.max"><td><code>max</code></td><td>100</td><td>How many it starts with</td></tr>
+<tr id="health.defense"><td><code>defense</code></td><td>0</td><td>Taken off each blow</td></tr>
+<tr id="health.stays_when_dead"><td><code>stays_when_dead</code></td><td>off</td><td>At zero it stays in the scene instead of going away</td></tr>
+</table></div>
+<h2>Light and air</h2>
+<h3 id="directional_light">directional_light</h3>
+<p>The sun. Shines along -Z.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="directional_light.color"><td><code>color</code></td><td>1, 1, 1</td><td>Of the light</td></tr>
+<tr id="directional_light.intensity"><td><code>intensity</code></td><td>3</td><td>How strong. 0 for a night</td></tr>
+</table></div>
+<h3 id="point_light">point_light</h3>
+<p>A lamp that shines all around.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="point_light.color"><td><code>color</code></td><td>1, 1, 1</td><td>Of the light</td></tr>
+<tr id="point_light.intensity"><td><code>intensity</code></td><td>1</td><td>How strong</td></tr>
+<tr id="point_light.range"><td><code>range</code></td><td>10</td><td>How far it reaches, in meters</td></tr>
+<tr id="point_light.cast_shadow"><td><code>cast_shadow</code></td><td>off</td><td>Whether things throw shadows in its light. The four nearest lamps can</td></tr>
+</table></div>
+<h3 id="spot_light">spot_light</h3>
+<p>A torch. Shines along -Z.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="spot_light.color"><td><code>color</code></td><td>1, 1, 1</td><td>Of the light</td></tr>
+<tr id="spot_light.intensity"><td><code>intensity</code></td><td>5</td><td>How strong</td></tr>
+<tr id="spot_light.range"><td><code>range</code></td><td>15</td><td>How far it reaches, in meters</td></tr>
+<tr id="spot_light.angle_deg"><td><code>angle_deg</code></td><td>50</td><td>Width of the cone, from 1 to 170 degrees</td></tr>
+<tr id="spot_light.softness"><td><code>softness</code></td><td>0.3</td><td>How much of the edge fades, from 0 to 1</td></tr>
+<tr id="spot_light.cast_shadow"><td><code>cast_shadow</code></td><td>off</td><td>As for <code>point_light</code></td></tr>
+</table></div>
+<h3 id="environment">environment</h3>
+<p>Sky, fog and the look of the whole picture. One in a scene.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="environment.horizon"><td><code>horizon</code></td><td>0.6, 0.7, 0.83</td><td>Color of the sky, low and high</td></tr>
+<tr id="environment.zenith"><td><code>zenith</code></td><td>0.13, 0.36, 0.8</td><td>Color of the sky, low and high</td></tr>
+<tr id="environment.ambient"><td><code>ambient</code></td><td>1</td><td>How much light the sky gives</td></tr>
+<tr id="environment.fog_color"><td><code>fog_color</code></td><td>0.55, 0.65, 0.78</td><td>Best the same as <code>horizon</code></td></tr>
+<tr id="environment.fog_density"><td><code>fog_density</code></td><td>0.012</td><td>0 is clear. At one over this many meters most is fog</td></tr>
+<tr id="environment.exposure"><td><code>exposure</code></td><td>1</td><td>Brightness of the picture</td></tr>
+<tr id="environment.bloom"><td><code>bloom</code></td><td>1</td><td>How much bright things glow, 0 to 10</td></tr>
+<tr id="environment.saturation"><td><code>saturation</code></td><td>1</td><td>0 is gray, 1 as it is, 3 the most</td></tr>
+<tr id="environment.vignette"><td><code>vignette</code></td><td>0</td><td>How dark the corners are, 0 to 1</td></tr>
+</table></div>
+<h3 id="particle_emitter">particle_emitter</h3>
+<p>Small dots: sparks, smoke, rain.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="particle_emitter.rate"><td><code>rate</code></td><td>60</td><td>How many a second</td></tr>
+<tr id="particle_emitter.lifetime_min"><td><code>lifetime_min</code></td><td>1</td><td>Each lives a time between these, in seconds</td></tr>
+<tr id="particle_emitter.lifetime_max"><td><code>lifetime_max</code></td><td>2</td><td>Each lives a time between these, in seconds</td></tr>
+<tr id="particle_emitter.speed"><td><code>speed</code></td><td>3</td><td>At the start, in meters per second</td></tr>
+<tr id="particle_emitter.spread"><td><code>spread</code></td><td>0.35</td><td>How far they stray from one direction</td></tr>
+<tr id="particle_emitter.gravity"><td><code>gravity</code></td><td>0, -9.81, 0</td><td>Pulls them, in meters per second squared</td></tr>
+<tr id="particle_emitter.size_start"><td><code>size_start</code></td><td>0.2</td><td>In meters</td></tr>
+<tr id="particle_emitter.size_end"><td><code>size_end</code></td><td>0.05</td><td>In meters</td></tr>
+<tr id="particle_emitter.color_start"><td><code>color_start</code></td><td>1, 1, 1</td><td>Changes from one to the other</td></tr>
+<tr id="particle_emitter.color_end"><td><code>color_end</code></td><td>1, 1, 1</td><td>Changes from one to the other</td></tr>
+<tr id="particle_emitter.alpha_start"><td><code>alpha_start</code></td><td>1</td><td>1 is solid, 0 cannot be seen</td></tr>
+<tr id="particle_emitter.alpha_end"><td><code>alpha_end</code></td><td>0</td><td>1 is solid, 0 cannot be seen</td></tr>
+</table></div>
+<h2>Physics</h2>
+<h3 id="box_collider">box_collider</h3>
+<p>A box.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="box_collider.motion"><td><code>motion</code></td><td>static</td><td>Whether physics moves it. One of <code>static</code>, <code>dynamic</code>.</td></tr>
+<tr id="box_collider.half_extents"><td><code>half_extents</code></td><td>0.5, 0.5, 0.5</td><td>Half its size, times the entity's scale</td></tr>
+<tr id="box_collider.trigger"><td><code>trigger</code></td><td>off</td><td>Stops nothing, only tells who comes in</td></tr>
+</table></div>
+<h3 id="sphere_collider">sphere_collider</h3>
+<p>A ball.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="sphere_collider.motion"><td><code>motion</code></td><td>static</td><td>Whether physics moves it. One of <code>static</code>, <code>dynamic</code>.</td></tr>
+<tr id="sphere_collider.radius"><td><code>radius</code></td><td>0.5</td><td>In meters, times the largest scale</td></tr>
+<tr id="sphere_collider.trigger"><td><code>trigger</code></td><td>off</td><td>Stops nothing, only tells who comes in</td></tr>
+</table></div>
+<h3 id="capsule_collider">capsule_collider</h3>
+<p>A post with round ends, along Y.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="capsule_collider.motion"><td><code>motion</code></td><td>static</td><td>Whether physics moves it. One of <code>static</code>, <code>dynamic</code>.</td></tr>
+<tr id="capsule_collider.radius"><td><code>radius</code></td><td>0.5</td><td>In meters</td></tr>
+<tr id="capsule_collider.height"><td><code>height</code></td><td>2</td><td>With both ends</td></tr>
+<tr id="capsule_collider.trigger"><td><code>trigger</code></td><td>off</td><td>Stops nothing, only tells who comes in</td></tr>
+</table></div>
+<h3 id="mesh_collider">mesh_collider</h3>
+<p>The shape of a model.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="mesh_collider.motion"><td><code>motion</code></td><td>static</td><td>Whether physics moves it. Dynamic ones need <code>convex</code>. One of <code>static</code>, <code>dynamic</code>.</td></tr>
+<tr id="mesh_collider.mesh"><td><code>mesh</code></td><td>empty</td><td>As in <code>mesh_renderer</code>. Empty takes what this entity and those below it show</td></tr>
+<tr id="mesh_collider.convex"><td><code>convex</code></td><td>off</td><td>Wraps it up tightly, without dents</td></tr>
+</table></div>
+<h3 id="rigid_body">rigid_body</h3>
+<p>Beside a dynamic collider: lets it turn, and says how it behaves.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="rigid_body.mass"><td><code>mass</code></td><td>1</td><td>Kilograms</td></tr>
+<tr id="rigid_body.friction"><td><code>friction</code></td><td>0.5</td><td>0 slides as on ice</td></tr>
+<tr id="rigid_body.restitution"><td><code>restitution</code></td><td>0</td><td>How much it bounces, from 0 to 1</td></tr>
+<tr id="rigid_body.gravity_scale"><td><code>gravity_scale</code></td><td>1</td><td>0 floats</td></tr>
+<tr id="rigid_body.linear_damping"><td><code>linear_damping</code></td><td>0</td><td>How soon it stops moving or turning by itself</td></tr>
+<tr id="rigid_body.angular_damping"><td><code>angular_damping</code></td><td>0.05</td><td>How soon it stops moving or turning by itself</td></tr>
+<tr id="rigid_body.lock_rotation"><td><code>lock_rotation</code></td><td>off</td><td>Keeps it upright</td></tr>
+<tr id="rigid_body.center_of_mass"><td><code>center_of_mass</code></td><td>0, 0, 0</td><td>Where it balances, from the middle of its shape</td></tr>
+</table></div>
+<h3 id="character_controller">character_controller</h3>
+<p>Someone who walks. Scripts move it.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="character_controller.radius"><td><code>radius</code></td><td>0.3</td><td>Of the body, in meters</td></tr>
+<tr id="character_controller.height"><td><code>height</code></td><td>1.8</td><td>Of the body, in meters</td></tr>
+<tr id="character_controller.max_slope_deg"><td><code>max_slope_deg</code></td><td>50</td><td>The steepest ground that it climbs</td></tr>
+<tr id="character_controller.step_height"><td><code>step_height</code></td><td>0.3</td><td>The highest step that it climbs, in meters</td></tr>
+<tr id="character_controller.gravity_scale"><td><code>gravity_scale</code></td><td>1</td><td>1 falls as things do</td></tr>
+<tr id="character_controller.mass"><td><code>mass</code></td><td>70</td><td>Kilograms, for what it pushes</td></tr>
+</table></div>
+<h3 id="joint">joint</h3>
+<p>Holds it to the nearest body above it, or to the world.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="joint.type"><td><code>type</code></td><td>fixed</td><td>What it leaves free. See Physics. One of <code>fixed</code>, <code>point</code>, <code>hinge</code>, <code>slider</code>, <code>distance</code>.</td></tr>
+<tr id="joint.anchor"><td><code>anchor</code></td><td>0, 0, 0</td><td>The place that holds, from this entity</td></tr>
+<tr id="joint.axis"><td><code>axis</code></td><td>0, 1, 0</td><td>What a hinge turns about, or a slider moves along</td></tr>
+<tr id="joint.limited"><td><code>limited</code></td><td>off</td><td>Whether <code>min</code> and <code>max</code> count</td></tr>
+<tr id="joint.min"><td><code>min</code></td><td>0</td><td>Degrees for a hinge, else meters</td></tr>
+<tr id="joint.max"><td><code>max</code></td><td>0</td><td>Degrees for a hinge, else meters</td></tr>
+<tr id="joint.motor_speed"><td><code>motor_speed</code></td><td>0</td><td>Degrees or meters per second</td></tr>
+<tr id="joint.motor_force"><td><code>motor_force</code></td><td>0</td><td>How strong its motor is. 0 has none</td></tr>
+</table></div>
+<h3 id="vehicle">vehicle</h3>
+<p>A car, on a dynamic collider with a <code>rigid_body</code>. Its wheels are children.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="vehicle.engine_torque"><td><code>engine_torque</code></td><td>500</td><td>The most that the engine gives, in newton meters</td></tr>
+<tr id="vehicle.top_speed"><td><code>top_speed</code></td><td>50</td><td>In meters per second</td></tr>
+<tr id="vehicle.brake_torque"><td><code>brake_torque</code></td><td>1500</td><td>On each wheel, or each that <code>handbrake</code> holds</td></tr>
+<tr id="vehicle.handbrake_torque"><td><code>handbrake_torque</code></td><td>4000</td><td>On each wheel, or each that <code>handbrake</code> holds</td></tr>
+<tr id="vehicle.max_tilt_deg"><td><code>max_tilt_deg</code></td><td>180</td><td>Holds it this close to upright. 180 lets it roll over</td></tr>
+</table></div>
+<h3 id="wheel">wheel</h3>
+<p>A wheel, below a <code>vehicle</code>. Has no collider.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="wheel.radius"><td><code>radius</code></td><td>0.3</td><td>In meters</td></tr>
+<tr id="wheel.width"><td><code>width</code></td><td>0.2</td><td>In meters</td></tr>
+<tr id="wheel.driven"><td><code>driven</code></td><td>off</td><td>The engine turns it</td></tr>
+<tr id="wheel.steer_deg"><td><code>steer_deg</code></td><td>0</td><td>How far it steers. Negative steers the other way</td></tr>
+<tr id="wheel.handbrake"><td><code>handbrake</code></td><td>off</td><td>The handbrake holds it</td></tr>
+<tr id="wheel.travel"><td><code>travel</code></td><td>0.2</td><td>How far it can move up, in meters</td></tr>
+<tr id="wheel.spring_hz"><td><code>spring_hz</code></td><td>1.5</td><td>How stiff it is. More is harder</td></tr>
+<tr id="wheel.damping"><td><code>damping</code></td><td>0.5</td><td>How soon it stops bouncing</td></tr>
+<tr id="wheel.grip"><td><code>grip</code></td><td>1</td><td>Of the tyre. 1 is usual</td></tr>
+</table></div>
+<h2>Models and sound</h2>
+<h3 id="animator">animator</h3>
+<p>Plays the clips of a glTF model, on it or above it.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="animator.clip"><td><code>clip</code></td><td>empty</td><td>What plays from the start. Empty takes the first</td></tr>
+<tr id="animator.speed"><td><code>speed</code></td><td>1</td><td>1 as made, negative backwards</td></tr>
+<tr id="animator.loop"><td><code>loop</code></td><td>on</td><td>Starts again at the end</td></tr>
+<tr id="animator.events"><td><code>events</code></td><td>empty</td><td>Moments to hear about, as <code>run 0.15 step, run 0.45 step</code></td></tr>
+<tr id="animator.states"><td><code>states</code></td><td>empty</td><td>A <code>.states</code> file that chooses the clips</td></tr>
+<tr id="animator.root_motion"><td><code>root_motion</code></td><td>empty</td><td>The joint whose way over the ground moves the entity</td></tr>
+</table></div>
+<h3 id="attachment">attachment</h3>
+<p>Goes along with a joint of the model above it.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="attachment.joint"><td><code>joint</code></td><td>empty</td><td>Its name in the model</td></tr>
+</table></div>
+<h3 id="ragdoll">ragdoll</h3>
+<p>Beside an <code>animator</code>: lets scripts drop the model.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="ragdoll.mass"><td><code>mass</code></td><td>70</td><td>Kilograms, of all parts together</td></tr>
+<tr id="ragdoll.friction"><td><code>friction</code></td><td>0.5</td><td>Of every part</td></tr>
+<tr id="ragdoll.swing_deg"><td><code>swing_deg</code></td><td>45</td><td>How far each part may lean and turn</td></tr>
+<tr id="ragdoll.twist_deg"><td><code>twist_deg</code></td><td>20</td><td>How far each part may lean and turn</td></tr>
+<tr id="ragdoll.joints"><td><code>joints</code></td><td>empty</td><td>Limits of single joints, as <code>Head 30 40, Shin.L x 0 140</code></td></tr>
+</table></div>
+<h3 id="audio_source">audio_source</h3>
+<p>Sounds by itself from the start.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="audio_source.sound"><td><code>sound</code></td><td>empty</td><td>A <code>.wav</code> file</td></tr>
+<tr id="audio_source.gain"><td><code>gain</code></td><td>1</td><td>How loud</td></tr>
+<tr id="audio_source.pitch"><td><code>pitch</code></td><td>1</td><td>How fast, from 0.5 to 2</td></tr>
+<tr id="audio_source.loop"><td><code>loop</code></td><td>on</td><td>Starts again at the end</td></tr>
+<tr id="audio_source.spatial"><td><code>spatial</code></td><td>on</td><td>Comes from the entity. Otherwise it is the same everywhere</td></tr>
+<tr id="audio_source.range"><td><code>range</code></td><td>20</td><td>How far it is heard, in meters</td></tr>
+</table></div>
+<h3 id="tracked">tracked</h3>
+<p>Follows a part of a VR headset.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="tracked.device"><td><code>device</code></td><td>head</td><td>Which part. One of <code>head</code>, <code>left_hand</code>, <code>right_hand</code>, <code>left_aim</code>, <code>right_aim</code>.</td></tr>
+</table></div>
+<h2>Copies and imports</h2>
+<h3 id="prefab_source">prefab_source</h3>
+<p>Makes it a pattern that scripts copy with <code>spawn</code>. It does not show itself.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="prefab_source.label"><td><code>label</code></td><td>empty</td><td>A name for you to read</td></tr>
+</table></div>
+<h3 id="prefab_instance">prefab_instance</h3>
+<p>On copies placed by the editor, which looks after it.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="prefab_instance.source_id"><td><code>source_id</code></td><td>empty</td><td>What it is a copy of</td></tr>
+<tr id="prefab_instance.instance_id"><td><code>instance_id</code></td><td>empty</td><td>What it is a copy of</td></tr>
+<tr id="prefab_instance.position_override"><td><code>position_override</code></td><td>off</td><td>Changed by hand, so an update leaves it</td></tr>
+<tr id="prefab_instance.rotation_override"><td><code>rotation_override</code></td><td>off</td><td>Changed by hand, so an update leaves it</td></tr>
+<tr id="prefab_instance.scale_override"><td><code>scale_override</code></td><td>off</td><td>Changed by hand, so an update leaves it</td></tr>
+<tr id="prefab_instance.name_override"><td><code>name_override</code></td><td>off</td><td>Changed by hand, so an update leaves it</td></tr>
+</table></div>
+<h3 id="gltf_source">gltf_source</h3>
+<p>On what came from a glTF file. The editor looks after it.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="gltf_source.path"><td><code>path</code></td><td>empty</td><td>Which file, which part and which version of it</td></tr>
+<tr id="gltf_source.key"><td><code>key</code></td><td>empty</td><td>Which file, which part and which version of it</td></tr>
+<tr id="gltf_source.revision"><td><code>revision</code></td><td>empty</td><td>Which file, which part and which version of it</td></tr>
+</table></div>
+<h3 id="gltf_baseline">gltf_baseline</h3>
+<p>Beside <code>gltf_source</code>: how the file had it, to tell what you changed.</p>
+<div class="scroll"><table>
+<tr><th>Property</th><th>Usual value</th><th>Meaning</th></tr>
+<tr id="gltf_baseline.name"><td><code>name</code></td><td>empty</td><td>As in the file</td></tr>
+<tr id="gltf_baseline.position"><td><code>position</code></td><td>empty</td><td>As in the file</td></tr>
+<tr id="gltf_baseline.rotation"><td><code>rotation</code></td><td>empty</td><td>As in the file</td></tr>
+<tr id="gltf_baseline.scale"><td><code>scale</code></td><td>empty</td><td>As in the file</td></tr>
+<tr id="gltf_baseline.mesh"><td><code>mesh</code></td><td>empty</td><td>As in the file</td></tr>
+<tr id="gltf_baseline.material"><td><code>material</code></td><td>empty</td><td>As in the file</td></tr>
+</table></div>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>

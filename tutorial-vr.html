@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A room in VR - Zig engine manual</title>
+<meta name="description" content="Look around with your head, and take and throw things with your hands.">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<nav aria-label="Manual"><a href="index.html">Zig engine manual</a></nav>
+<main>
+<h1>A room in VR</h1>
+<p class="lead">Look around with your head, and take and throw things with your hands.</p>
+<figure><img src="images/play-vr.png" alt="Two pictures side by side, one for each eye, with a table, boxes and two blue hands" loading="lazy"><figcaption>What the two eyes see.</figcaption></figure>
+<div class="warn"><p>VR has so far been tried only with a simulated headset, not with a real one. If you have a headset, please tell us how it goes.</p></div>
+<h2>Run the example</h2>
+<p>Start your headset's software first: SteamVR, Meta Quest Link or Windows Mixed Reality. Then:</p>
+<pre><code>zig build play -- examples/vr-room</code></pre>
+<p>Without a headset the room shows in a window, with <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> and the mouse. To watch a simulated headset play it, use <code>zig build vr-test</code>.</p>
+<h2>Tell the project</h2>
+<p>One line in <code>game.json</code>:</p>
+<pre><code>"vr": true</code></pre>
+<h2>The player's parts</h2>
+<p>Three entities follow the headset and the controllers. They are children of a play space, which stands for the floor of your real room:</p>
+<pre><code>Player              character_controller, script
+└─ Play space       position 0 -0.9 0, down to the feet
+   ├─ Head          tracked: head, and the camera
+   ├─ Left hand     tracked: left_hand, mesh_renderer
+   └─ Right hand    tracked: right_hand, mesh_renderer</code></pre>
+<p>Give each a <strong>transform</strong> and <strong>Add tracked</strong>, then click <code>device</code> until it names the right part. That is all for looking around and seeing your hands.</p>
+<h2>Take something</h2>
+<p>Each hand has this script. It holds the nearest thing with the tag <code>grab</code> while the grip is pressed:</p>
+<p class="file">scripts/hand.luau</p>
+<pre data-file="examples/vr-room/scripts/hand.luau"><code>--!strict
+-- Holds the nearest box while the grip is pressed. The box itself does the following.
+local REACH = 0.12
+local held: string? = nil
+
+local hand: ScriptComponent&lt;{}&gt; = {
+	on_fixed_update = function(entity)
+		local left = entity.name == "Left hand"
+		local closed = entity.keyDown(if left then "pad_lb" else "pad_rb") or (not left and entity.keyDown("e"))
+		if closed and not held then
+			local x, y, z = entity.getWorldPosition()
+			held = entity.findNear(x, y, z, REACH, "grab")[1]
+			if held then
+				entity.send(held, "grab")
+				entity.vibrate(if left then "left" else "right", 0.5, 0.05)
+			end
+		elseif held and not closed then
+			entity.send(held, "drop")
+			held = nil
+		end
+	end,
+}
+
+return hand</code></pre>
+<p>The box gets the message and follows the hand:</p>
+<p class="file">scripts/box.luau</p>
+<pre data-file="examples/vr-room/scripts/box.luau"><code>--!strict
+-- Follows the hand that holds it by its speed, so it still bumps into things, and flies
+-- on when it is let go.
+local holder: string? = nil
+local ox, oy, oz = 0, 0, 0
+
+local box: ScriptComponent&lt;{}&gt; = {
+	on_event = function(entity, _, event)
+		if event.kind ~= "message" then
+			return
+		end
+		if event.name == "grab" then
+			local x, y, z = entity.getWorldPosition()
+			local hx, hy, hz = entity.positionOf(event.other)
+			if hx and hy and hz then
+				holder = event.other
+				ox, oy, oz = x - hx, y - hy, z - hz
+			end
+		elseif event.name == "drop" and event.other == holder then
+			holder = nil
+		end
+	end,
+
+	on_fixed_update = function(entity, _, dt)
+		if not holder then
+			return
+		end
+		local hx, hy, hz = entity.positionOf(holder)
+		if not (hx and hy and hz) then
+			holder = nil
+			return
+		end
+		local x, y, z = entity.getWorldPosition()
+		local pull = 0.6 / dt
+		entity.setVelocity((hx + ox - x) * pull, (hy + oy - y) * pull, (hz + oz - z) * pull)
+		entity.setAngularVelocity(0, 0, 0)
+	end,
+}
+
+return box</code></pre>
+<p>It moves by its speed and not by its place. So it still bumps into the table, and flies on when you let go.</p>
+<h2>Kind to the stomach</h2>
+<ul>
+<li>Never move the camera by yourself. Only the head may do that.</li>
+<li>Turn the player in steps, as <code>examples/vr-room/scripts/player.luau</code> does.</li>
+<li>Keep walking slow and even.</li>
+</ul>
+<p>Controllers, menus and limits are in <a href="vr.html">VR</a>.</p>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>

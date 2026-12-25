@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Files and commands - Zig engine manual</title>
+<meta name="description" content="What lies in a project, and the commands that work with it.">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<nav aria-label="Manual"><a href="index.html">Zig engine manual</a></nav>
+<main>
+<h1>Files and commands</h1>
+<p class="lead">What lies in a project, and the commands that work with it.</p>
+<h2>A project</h2>
+<pre><code>my-game/
+  game.json          names the game and its first scene
+  main.scene         what the editor writes
+  materials/*.pbr
+  models/*.glb
+  scripts/*.luau
+  sounds/*.wav
+  images/*.png</code></pre>
+<p>Only <code>game.json</code> has a fixed name. All paths start from the folder of the scene and stay inside it.</p>
+<h2 id="game-json">game.json</h2>
+<p class="file">game.json</p>
+<pre data-file="examples/get-started/game.json"><code>{
+  "format_version": 1,
+  "game": "get-started",
+  "engine_version": "0.1.0",
+  "entry_scene": "main.scene",
+  "scripting": "luau",
+  "dependencies": ["sounds/coin.wav", "sounds/win.wav", "tower.scene", "chase.scene", "character.scene"]
+}</code></pre>
+<div class="scroll"><table>
+<tr><th>Key</th><th>Meaning</th></tr>
+<tr><td><code>format_version</code></td><td>Always 1</td></tr>
+<tr><td><code>game</code></td><td>Names the folder for saves: letters, digits, <code>-</code> and <code>_</code>. Do not change it later, or players lose theirs</td></tr>
+<tr><td><code>engine_version</code></td><td>The engine that the game was made with. Export refuses a game that names another version than its own</td></tr>
+<tr><td><code>entry_scene</code></td><td>The first scene</td></tr>
+<tr><td><code>scripting</code></td><td><code>luau</code></td></tr>
+<tr><td><code>dependencies</code></td><td>Files that only scripts name</td></tr>
+<tr><td><code>vr</code></td><td><code>true</code> shows the game in a headset. May be left out</td></tr>
+</table></div>
+<h2 id="scene">.scene</h2>
+<p>Plain text, written by the editor. You may change it by hand while the editor does not have it open:</p>
+<pre><code>scene 1
+next_id 2
+entity 1 parent - name "Ground"
+  component "transform"
+    property "position" = vec3 0 -0.5 0
+    property "scale" = vec3 16 1 16
+  component "box_collider"
+    property "motion" = enumeration "static"</code></pre>
+<p><code>next_id</code> is above every ID in the file. A property that is left out has its usual value.</p>
+<h2>Other files</h2>
+<p>Materials, <code>.pbr</code>, are in <a href="looks.html">Light and materials</a>. Animation states, <code>.states</code>, are in <a href="models.html">Models and animation</a>.</p>
+<h2>Commands</h2>
+<div class="scroll"><table>
+<tr><th>Command</th><th>Does</th></tr>
+<tr><td><code>zig build editor -- my.scene</code></td><td>Opens the editor</td></tr>
+<tr><td><code>zig build play -- folder</code></td><td>Plays a project, or a single <code>.scene</code>, which keeps no saves</td></tr>
+<tr><td><code>zig build export -Dproject=folder -- new-folder</code></td><td>Packs a game to share</td></tr>
+<tr><td><code>zig build vr-test</code></td><td>Plays the VR example with a simulated headset</td></tr>
+</table></div>
+<p>Add <code>-Doptimize=ReleaseFast</code> before the <code>--</code> for full speed.</p>
+<h3>After the <code>--</code> of play</h3>
+<div class="scroll"><table>
+<tr><td><code>--windowed</code></td><td>Starts in a window</td></tr>
+<tr><td><code>--vr</code>, <code>--flat</code></td><td>With or without a headset, whatever <code>game.json</code> says</td></tr>
+<tr><td><code>--frames 60</code></td><td>Runs that many steps and ends</td></tr>
+<tr><td><code>--capture out.bmp</code></td><td>Saves the last picture</td></tr>
+</table></div>
+<h3>After the <code>--</code> of editor</h3>
+<div class="scroll"><table>
+<tr><td><code>--capture out.bmp</code></td><td>Saves a picture of the whole editor and ends</td></tr>
+<tr><td><code>--select 3</code></td><td>Selects the entity with that ID</td></tr>
+<tr><td><code>--view 7 6 11 32 -25</code></td><td>Where the view starts: a place, then degrees to the left and up</td></tr>
+<tr><td><code>--play</code></td><td>Presses Play</td></tr>
+</table></div>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>

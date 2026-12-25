@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A pause menu - Zig engine manual</title>
+<meta name="description" content="Buttons, a volume slider, and a setting that is still there tomorrow.">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<nav aria-label="Manual"><a href="index.html">Zig engine manual</a></nav>
+<main>
+<h1>A pause menu</h1>
+<p class="lead">Buttons, a volume slider, and a setting that is still there tomorrow.</p>
+<figure><img src="images/play-menu.png" alt="A dark screen with the title Paused, a Continue button, a volume slider and a Quit button" loading="lazy"><figcaption>The menu over the paused game.</figcaption></figure>
+<h2>Put it in</h2>
+<p>A menu is a script like any other. Make a <strong>New entity</strong> called <code>Menu</code>, <strong>Add transform</strong>, which all with a script need, and <strong>Add script</strong> with <code>scripts/menu.luau</code>:</p>
+<p class="file">scripts/menu.luau</p>
+<pre data-file="examples/get-started/scripts/menu.luau"><code>--!strict
+-- A pause menu on Escape, and a volume that is kept between runs.
+local open = false
+local volume: number? = nil
+
+local menu: ScriptComponent&lt;{}&gt; = {
+	on_update = function(entity)
+		if not volume then
+			local saved = entity.load("volume")
+			volume = if type(saved) == "number" then saved else 1
+			entity.setVolume(volume :: number)
+		end
+
+		local toggle = entity.keyPressed("escape")
+		if open then
+			entity.drawRect(0, 0, 1, 1, 0, 0, 0, 0.55)
+			entity.drawText("Paused", 0.5, 0.2, 0.1, 0.5)
+			if entity.button("Continue", 0.35, 0.4, 0.3, 0.08) then
+				toggle = true
+			end
+			entity.drawText("Volume", 0.5, 0.52, 0.04, 0.5)
+			local chosen = entity.slider(volume :: number, 0, 1, 0.35, 0.58, 0.3, 0.04)
+			if chosen ~= volume then
+				volume = chosen
+				entity.setVolume(chosen)
+				entity.save("volume", chosen)
+			end
+			if entity.button("Quit", 0.35, 0.68, 0.3, 0.08) then
+				entity.quit()
+			end
+		end
+
+		if toggle then
+			open = not open
+			entity.setPaused(open)
+			entity.showCursor(open)
+		end
+	end,
+}
+
+return menu</code></pre>
+<h2>How it works</h2>
+<ul>
+<li>There are no menu objects. <code>on_update</code> draws the menu again for each picture, for as long as <code>open</code> is true.</li>
+<li><code>button</code> draws a button and is true in the moment it is clicked. The four numbers are its left, top, width and height, as parts of the screen.</li>
+<li><code>slider</code> gives back the value that the player chose.</li>
+<li><code>setPaused(true)</code> stops physics, animation and <code>on_fixed_update</code>. <code>on_update</code> goes on, or the menu could not close.</li>
+<li><code>showCursor(true)</code> frees the mouse. Arrow keys and a gamepad work without it.</li>
+<li><code>save</code> and <code>load</code> keep values between runs of a project with a <code>game.json</code>, each game in a file of its own.</li>
+</ul>
+<div class="note"><p>Without such a script <kbd>Escape</kbd> leaves the game. As soon as a script asks for that key, it belongs to the script, so give players a button that calls <code>quit</code>.</p></div>
+<div class="warn"><p>In the editor <kbd>Escape</kbd> also takes the mouse back from the game, and what is saved is forgotten on Stop. To see it as players do, give <code>play</code> the folder: <code>zig build play -- ../my-game</code>. A single <code>.scene</code> keeps no saves either.</p></div>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>

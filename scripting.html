@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scripting - Zig engine manual</title>
+<meta name="description" content="Scripts are small Luau files. Each belongs to one entity and is called when it is time.">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<nav aria-label="Manual"><a href="index.html">Zig engine manual</a></nav>
+<main>
+<h1>Scripting</h1>
+<p class="lead">Scripts are small Luau files. Each belongs to one entity and is called when it is time.</p>
+<h2>The shape of a script</h2>
+<pre><code>--!strict
+local speed = 2
+
+local lift: ScriptComponent&lt;{}&gt; = {
+	on_fixed_update = function(entity, properties, dt)
+		local x, y, z = entity.getPosition()
+		entity.setPosition(x, y + speed * dt, z)
+	end,
+}
+
+return lift</code></pre>
+<p><code>--!strict</code> and <code>ScriptComponent</code> are optional. They let tools find mistakes before you run the game. An entity with a script needs a <code>transform</code>.</p>
+<h2>When things are called</h2>
+<div class="scroll"><table>
+<tr><th>Function</th><th>Called</th><th>Good for</th></tr>
+<tr><td><code>on_init(entity, properties)</code></td><td>Once, before the game starts</td><td>Own values. Functions about the rest of the game do nothing here</td></tr>
+<tr><td><code>on_fixed_update(entity, properties, dt)</code></td><td>60 times a second</td><td>Movement, forces, decisions</td></tr>
+<tr><td><code>on_update(entity, properties, dt)</code></td><td>Once for each picture</td><td>Texts, menus, looks</td></tr>
+<tr><td><code>on_event(entity, properties, event)</code></td><td>After each step in which something happened</td><td><a href="events.html">Touches, damage, messages</a></td></tr>
+<tr><td><code>on_destroy(entity, properties)</code></td><td>When the entity goes, or the game ends</td><td>Last words: a sound, some sparks</td></tr>
+</table></div>
+<p><code>dt</code> is the time since the last call in seconds. Multiply speeds with it.</p>
+<h2>Remembering things</h2>
+<p>Values in <code>local</code> variables at the top of the file stay for as long as the entity lives, or until you save the script while it plays, which starts it afresh. Each entity has its own, even when many share one file.</p>
+<h2>Finding others</h2>
+<p>Other entities are known by their ID, a text. You get one from <code>find</code> with a name, <code>findTagged</code> with a tag, <code>findNear</code> with a place, or from an event. Then ask about it: <code>positionOf(id)</code>, <code>hasTag(id, "enemy")</code>, <code>health(id)</code>. The answer is <code>nil</code> once it is gone.</p>
+<h2>Talking to others</h2>
+<p>A script cannot call another one. It sends a message, and the other hears it in <code>on_event</code>:</p>
+<pre><code>entity.send(door, "open", 90)</code></pre>
+<pre><code>on_event = function(entity, _, event)
+	if event.kind == "message" and event.name == "open" then
+		entity.setRotation(0, event.value, 0)
+	end
+end</code></pre>
+<p><code>entity.emit(code, value)</code> tells all scripts at once.</p>
+<h2>Sharing code</h2>
+<p><code>require</code> loads another file beside this one, without its extension. That file returns a table or a function:</p>
+<pre><code>local tools = require("./tools")</code></pre>
+<p>Each script gets its own copy, so what it remembers is not shared.</p>
+<h2>While the game runs</h2>
+<p>The editor's Play loads a script again when you save it. If the new version has a mistake in its writing, the old one goes on. A script that fails while it runs is switched off and the others go on. Either way the inspector shows the error with its line.</p>
+<h2>Check them all</h2>
+<p>Editors that know Luau can read <code>src/scripting/types.d.luau</code> for names and types. It is also what <a href="functions.html">Script functions</a> is made from.</p>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>

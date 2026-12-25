@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Coins, score and sound - Zig engine manual</title>
+<meta name="description" content="Things to collect, a count on the screen, and a sound for each.">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<nav aria-label="Manual"><a href="index.html">Zig engine manual</a></nav>
+<main>
+<h1>3. Coins, score and sound</h1>
+<p class="lead">Things to collect, a count on the screen, and a sound for each.</p>
+<figure><img src="images/play-coins.png" alt="The player among golden coins, with &quot;Coins: 0/6&quot; at the top left" loading="lazy"><figcaption>What we are after.</figcaption></figure>
+<h2>One coin</h2>
+<ol>
+<li><strong>New entity</strong>, named <code>Coin</code>. <strong>Add transform</strong>: position <code>-4</code>, <code>0.7</code>, <code>0</code>, scale <code>0.5</code>, <code>0.5</code>, <code>0.12</code>.</li>
+<li><strong>Add mesh_renderer</strong>, with <code>builtin:cube</code> and <code>materials/coin.pbr</code>.</li>
+<li><strong>Add box_collider</strong> and switch <code>trigger</code> on. A trigger stops nothing. It only notices who comes in.</li>
+<li><strong>Add tags</strong> and set <code>names</code> to <code>coin</code>, so that scripts can find it.</li>
+<li><strong>Add script</strong>, with <code>scripts/coin.luau</code>.</li>
+</ol>
+<figure><img src="images/editor-coins.png" alt="A coin selected in the editor, with trigger switched on" loading="lazy"><figcaption>The coin's collider is a trigger.</figcaption></figure>
+<p>Its script turns it around and reacts to a touch:</p>
+<p class="file">scripts/coin.luau</p>
+<pre data-file="examples/get-started/scripts/coin.luau"><code>--!strict
+-- Turns, and goes to whoever touches it.
+local angle = 0
+
+local coin: ScriptComponent&lt;{}&gt; = {
+	on_update = function(entity, _, dt)
+		angle += 120 * dt
+		entity.setRotation(0, angle, 0)
+	end,
+
+	on_event = function(entity, _, event)
+		if event.kind == "trigger_enter" and event.entity == entity.id then
+			entity.send(event.other, "coin")
+			entity.despawn(entity.id)
+		end
+	end,
+}
+
+return coin</code></pre>
+<p>Every script hears about every trigger, so the coin first checks that the event is its own: <code>event.entity == entity.id</code>. <code>event.other</code> is who touched it. The coin sends them a message and leaves the game.</p>
+<h2>More coins</h2>
+<p>Select the coin, press <kbd>Ctrl</kbd>+<kbd>D</kbd> and drag the copy somewhere else. Make as many as you like, one of them on the step.</p>
+<h2>Count them</h2>
+<p>The player hears the message and counts. This is the whole <code>scripts/player.luau</code> now:</p>
+<p class="file">scripts/player.luau</p>
+<pre data-file="examples/get-started/scripts/player.luau"><code>--!strict
+-- Walks, jumps and counts the coins.
+local SPEED, JUMP = 5, 6
+
+local score, total = 0, 0
+
+local player: ScriptComponent&lt;{}&gt; = {
+	on_fixed_update = function(entity)
+		local x, z = 0, 0
+		if entity.keyDown("a") then x -= 1 end
+		if entity.keyDown("d") then x += 1 end
+		if entity.keyDown("w") then z -= 1 end
+		if entity.keyDown("s") then z += 1 end
+		entity.moveCharacter(x * SPEED, z * SPEED)
+		if entity.keyPressed("space") then
+			entity.jump(JUMP)
+		end
+	end,
+
+	on_event = function(entity, _, event)
+		-- A coin sends this when it is touched.
+		if event.kind == "message" and event.name == "coin" then
+			score += 1
+			entity.playSound(if score == total then "sounds/win.wav" else "sounds/coin.wav")
+		end
+	end,
+
+	on_update = function(entity)
+		if total == 0 then
+			total = #entity.findTagged("coin")
+		end
+		entity.drawText(`Coins: {score}/{total}`, 0.03, 0.04, 0.05)
+		if total &gt; 0 and score == total then
+			entity.drawText("You win!", 0.5, 0.4, 0.1, 0.5, 1, 0.8, 0.3)
+		end
+	end,
+}
+
+return player</code></pre>
+<p><code>drawText</code> shows a text for one picture, so <code>on_update</code> draws it again each time. Its place goes from 0 to 1 across the screen, whatever its size, and the next number is how tall the letters are.</p>
+<h2>Sounds</h2>
+<p>Copy <code>coin.wav</code> and <code>win.wav</code> from <code>examples/get-started/sounds</code> into your <code>sounds</code> folder, or use WAV files of your own. As only a script names them, tell the project about them in <code>game.json</code>, so that they go along when you share the game:</p>
+<pre><code>"dependencies": ["sounds/coin.wav", "sounds/win.wav"]</code></pre>
+<p>Play, and collect them all. That is a game!</p>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>

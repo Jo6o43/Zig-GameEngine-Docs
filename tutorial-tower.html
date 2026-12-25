@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knock down a tower - Zig engine manual</title>
+<meta name="description" content="Crates that fall as real ones do, and a click that blows them up.">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<nav aria-label="Manual"><a href="index.html">Zig engine manual</a></nav>
+<main>
+<h1>Knock down a tower</h1>
+<p class="lead">Crates that fall as real ones do, and a click that blows them up.</p>
+<figure><img src="images/play-tower-hit.png" alt="A tower of crates flying apart" loading="lazy"><figcaption>After two clicks.</figcaption></figure>
+<p>The finished scene is <code>examples/get-started/tower.scene</code>:</p>
+<pre><code>zig build play -- examples/get-started/tower.scene</code></pre>
+<h2>The scene</h2>
+<p>Start a second scene in your project. A file that does not exist yet begins as a new scene:</p>
+<pre><code>zig build editor -- ../my-game/tower.scene</code></pre>
+<p>Give it a <code>Ground</code> and a <code>Sun</code>, as in <a href="first-scene.html">Your first scene</a>. Then add a <code>Camera</code> that is nobody's child: <strong>transform</strong> at <code>0</code>, <code>2.2</code>, <code>7</code>, and a <strong>camera</strong>.</p>
+<h2>A crate that falls</h2>
+<ol>
+<li><strong>New entity</strong>, named <code>Crate</code>, with a <strong>transform</strong> at <code>0</code>, <code>0.5</code>, <code>-2</code> and a <strong>mesh_renderer</strong> with <code>builtin:cube</code>. For its color, make a brown material as you did for the ground.</li>
+<li><strong>Add box_collider</strong> and click <code>motion</code> until it says <code>dynamic</code>. From now on physics moves it.</li>
+<li><strong>Add rigid_body</strong>. With it the crate can also tip over, and you choose its <code>mass</code>.</li>
+</ol>
+<p>Copy it with <kbd>Ctrl</kbd>+<kbd>D</kbd> and stack the copies one meter apart. Hold <kbd>Ctrl</kbd> while you drag to keep them in line.</p>
+<figure><img src="images/editor-tower.png" alt="The tower in the editor, with one crate selected" loading="lazy"><figcaption>Three crates wide and five high.</figcaption></figure>
+<h2>The click</h2>
+<p>Give this script to the camera:</p>
+<p class="file">scripts/shoot.luau</p>
+<pre data-file="examples/get-started/scripts/shoot.luau"><code>--!strict
+-- The mouse looks around; a click blows up what is in the middle of the screen.
+local yaw, pitch = 0, -8
+
+local shoot: ScriptComponent&lt;{}&gt; = {
+	on_update = function(entity)
+		yaw -= entity.axis("mouse_x") * 0.12
+		pitch = math.clamp(pitch - entity.axis("mouse_y") * 0.12, -80, 80)
+		entity.setRotation(pitch, yaw, 0)
+		entity.drawText("+", 0.5, 0.48, 0.05, 0.5)
+
+		if entity.keyPressed("mouse_left") then
+			local hit = entity.pick(0.5, 0.5, 60)
+			if hit then
+				entity.explode(hit.x, hit.y, hit.z, 2.5, 12)
+				entity.flash(hit.x, hit.y, hit.z, 1, 0.6, 0.2, 30, 8, 0.3)
+			end
+		end
+	end,
+}
+
+return shoot</code></pre>
+<ul>
+<li><code>pick(0.5, 0.5, 60)</code> asks what is solid in the middle of the screen, up to 60 meters away.</li>
+<li><code>explode</code> pushes everything dynamic within 2.5 meters of that place, the nearest the hardest.</li>
+<li><code>flash</code> is a light that fades by itself.</li>
+</ul>
+<p>Press <kbd>F5</kbd> and play it:</p>
+<pre><code>zig build play -- ../my-game/tower.scene</code></pre>
+<h2>Go on</h2>
+<ul>
+<li>Make some crates heavier with <code>mass</code>, or bouncy with <code>restitution</code>.</li>
+<li>Play a sound when a crate lands hard: see <a href="events.html#collision_enter"><code>collision_enter</code></a>.</li>
+<li>Read <a href="physics.html">Physics</a> for joints, vehicles and more.</li>
+</ul>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>

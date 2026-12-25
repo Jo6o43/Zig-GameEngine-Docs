@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events - Zig engine manual</title>
+<meta name="description" content="Things that scripts hear about in on_event. Each has a kind, and more that depends on it.">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<nav aria-label="Manual"><a href="index.html">Zig engine manual</a></nav>
+<main>
+<h1>Events</h1>
+<p class="lead">Things that scripts hear about in on_event. Each has a kind, and more that depends on it.</p>
+<pre><code>on_event = function(entity, _, event)
+	if event.kind == "trigger_enter" and event.other == entity.id then
+		-- this entity walked into the trigger event.entity
+	end
+end</code></pre>
+<p><code>event.entity</code> and <code>event.other</code> are IDs. Most events go to every script, so compare them with <code>entity.id</code>.</p>
+<div class="scroll"><table>
+<tr><th>Kind</th><th>When</th><th>Who hears it</th><th>What it brings</th></tr>
+<tr id="trigger_enter"><td><code>trigger_enter</code></td><td>Something came into a trigger</td><td>All</td><td><code>entity</code> is the trigger, <code>other</code> who came in</td></tr>
+<tr id="trigger_exit"><td><code>trigger_exit</code></td><td>It left again</td><td>All</td><td>The same, and a <code>reason</code>: <code>left</code>, <code>despawn</code> or <code>trigger_removed</code></td></tr>
+<tr id="collision_enter"><td><code>collision_enter</code></td><td>Two solid things began to touch, one of them dynamic or a character</td><td>The two</td><td><code>other</code>; the place <code>x</code>, <code>y</code>, <code>z</code>; the direction <code>nx</code>, <code>ny</code>, <code>nz</code> away from the other; <code>speed</code> in meters per second; <code>value</code>, how hard the blow was</td></tr>
+<tr id="collision_exit"><td><code>collision_exit</code></td><td>They parted</td><td>The two</td><td><code>other</code> and a <code>reason</code></td></tr>
+<tr id="damaged"><td><code>damaged</code></td><td><code>damage</code> took health away</td><td>All</td><td><code>entity</code> is the victim, <code>other</code> who did it, <code>value</code> how much</td></tr>
+<tr id="death"><td><code>death</code></td><td>Its health came to zero</td><td>All</td><td><code>entity</code> is the victim, <code>other</code> who did it</td></tr>
+<tr id="message"><td><code>message</code></td><td>A script used <code>send</code></td><td>The one it was sent to</td><td><code>name</code>, <code>value</code>, and <code>other</code>, who sent it</td></tr>
+<tr id="custom"><td><code>custom</code></td><td>A script used <code>emit</code></td><td>All</td><td><code>code</code>, <code>value</code>, and <code>entity</code>, who sent it</td></tr>
+<tr id="animation"><td><code>animation</code></td><td>A clip passed a moment named in the animator's <code>events</code></td><td>All</td><td><code>entity</code> with the animator, and the <code>name</code></td></tr>
+<tr id="pickup"><td><code>pickup</code></td><td>Only games in Zig send this</td><td>All</td><td><code>entity</code> and <code>other</code></td></tr>
+</table></div>
+<h2>A sound for hard landings</h2>
+<pre><code>on_event = function(entity, _, event)
+	if event.kind == "collision_enter" and event.speed &gt; 1 then
+		entity.playSoundHere("sounds/thud.wav", math.min(1, event.speed / 8))
+	end
+end</code></pre>
+<p>An entity that lost all its health is gone before it could hear of the blow. Its last words belong in <code>on_destroy</code>, or give its <code>health</code> <code>stays_when_dead</code>.</p>
+</main>
+<script src="manual.js"></script>
+</body>
+</html>
