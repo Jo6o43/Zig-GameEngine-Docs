@@ -34,6 +34,8 @@
 <p>How it is turned in the world, in degrees. The same direction may come back as other numbers than you set.</p></div>
 <div class="function" id="setWorldRotation"><code>entity.setWorldRotation(x: number, y: number, z: number)</code>
 <p>Turns it in the world, in degrees.</p></div>
+<div class="function" id="turnTo"><code>entity.turnTo(dx: number, dz: number, degrees: number?) -&gt; number</code>
+<p>Turns it upright toward a direction along the ground, at most so many degrees. In <code>on_update</code> or <code>on_fixed_update</code>, <code>entity.turnTo(dx, dz, 360 * dt)</code> turns once around in a second. Its +Z side goes ahead, as models have it; a camera looks the other way. It gives the degrees that are left.</p></div>
 <div class="function" id="getWorldScale"><code>entity.getWorldScale() -&gt; (number, number, number)</code>
 <p>How big it is in the world. Raises an error below mirrored or squeezed parents.</p></div>
 <div class="function" id="setWorldScale"><code>entity.setWorldScale(x: number, y: number, z: number)</code>

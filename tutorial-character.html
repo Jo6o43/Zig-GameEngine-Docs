@@ -28,7 +28,7 @@
 <pre data-file="examples/get-started/scripts/robot.luau"><code>--!strict
 -- Runs or stands by how fast the player moves, and turns where they go.
 local last_x, last_z = 0, 0
-local heading, speed = 0, 0
+local speed = 0
 
 local robot: ScriptComponent&lt;{}&gt; = {
 	on_update = function(entity, _, dt)
@@ -42,10 +42,7 @@ local robot: ScriptComponent&lt;{}&gt; = {
 		entity.blendAnimations({ idle = 0, run = 4 }, speed)
 
 		if now &gt; 0.5 then
-			local wanted = math.deg(math.atan2(dx, dz))
-			local turn = (wanted - heading + 180) % 360 - 180
-			heading += turn * math.min(1, 12 * dt)
-			entity.setRotation(0, heading, 0)
+			entity.turnTo(dx, dz, 600 * dt)
 		end
 	end,
 }
@@ -55,6 +52,7 @@ return robot</code></pre>
 <ul>
 <li>The robot is moved by its parent, so the script measures how fast it goes.</li>
 <li><code>blendAnimations({ idle = 0, run = 4 }, speed)</code> shows <code>idle</code> when standing, <code>run</code> from 4 meters per second, and a mix in between.</li>
+<li><code>turnTo(dx, dz, 600 * dt)</code> turns it to where it goes, by at most 600 degrees in a second.</li>
 <li>Only the robot turns, not the player. Otherwise the camera would swing around with it.</li>
 </ul>
 <div class="note"><p>The editor shows the model in the pose of its file. Press Play to see it move.</p></div>
