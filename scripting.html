@@ -39,6 +39,17 @@ return lift</code></pre>
 <p>Values in <code>local</code> variables at the top of the file stay for as long as the entity lives, or until you save the script while it plays, which starts it afresh. Each entity has its own, even when many share one file.</p>
 <h2 id="finding-others">Finding others</h2>
 <p>Other entities are known by their ID, a text. You get one from <code>find</code> with a name, <code>findTagged</code> with a tag, <code>findNear</code> with a place, or from an event. Then ask about it: <code>positionOf(id)</code>, <code>hasTag(id, "enemy")</code>, <code>health(id)</code>. The answer is <code>nil</code> once it is gone.</p>
+<h2 id="do-something-later">Do something later</h2>
+<p><code>entity.after</code> calls a function once, some seconds later. Walk into this trigger, and it hides for three seconds:</p>
+<pre><code>on_event = function(entity, _, event)
+	if event.kind == "trigger_enter" and event.entity == entity.id then
+		entity.setVisible(false)
+		entity.after(3, function()
+			entity.setVisible(true)
+		end)
+	end
+end</code></pre>
+<p>The time is that of the game: it stands still while the game is paused. To repeat something, let the function call <code>after</code> again. To call it off, keep what <code>after</code> gives back, <code>local stop = entity.after(...)</code>, and call <code>stop()</code>.</p>
 <h2 id="talking-to-others">Talking to others</h2>
 <p>A script cannot call another one. It sends a message, and the other hears it in <code>on_event</code>:</p>
 <pre><code>entity.send(door, "open", 90)</code></pre>
