@@ -40,6 +40,11 @@
 <tr><td>Can it see that one?</td><td><code>canSee</code></td></tr>
 <tr><td>How do I get there?</td><td><code>walkTo</code> goes, <code>findPath</code> only tells the way</td></tr>
 </table></div>
+<p>A ray that starts in the entity does not hit the entity itself. Name tags after the distance, and it goes through what has one of them, such as a shot past friends:</p>
+<pre><code>local hit = entity.raycast(x, y, z, dx, dy, dz, 50, "friend, glass")
+if hit then
+	entity.damage(hit.entity, 10)
+end</code></pre>
 <h2 id="joints">Joints</h2>
 <p>A <code>joint</code> holds an entity to the nearest body above it in the hierarchy, or to the world if there is none:</p>
 <div class="scroll"><table>
@@ -55,6 +60,13 @@
 <p>Give a dynamic box with a <code>rigid_body</code> the component <code>vehicle</code>, and four children the component <code>wheel</code>. Set <code>driven</code> on the wheels that the engine turns and <code>steer_deg</code> on those that steer. It drives along -Z:</p>
 <pre><code>entity.drive(forward, steer, handbrake)</code></pre>
 <p>Set the <code>mass</code> too: the usual torques fit a car of about 1500 kg. If it rolls over in bends, lower its <code>center_of_mass</code>. A small one is in <code>examples/playground</code>, driven with the arrow keys.</p>
+<h2 id="going-through-things">Going through things</h2>
+<p>Solid things stop one another. The component <code>tags</code> makes exceptions: <code>names</code> says what an entity is, and <code>passes_through</code> which names it goes through. One of the two saying so is enough.</p>
+<ul>
+<li>Friends that do not get in each other's way: give them the name <code>team</code> and let them pass <code>team</code>.</li>
+<li>A gate for some: name it <code>gate</code>, and let those who may pass it have <code>gate</code> in <code>passes_through</code>.</li>
+</ul>
+<p>Characters that find their own way know it too: <code>walkTo</code> and <code>findPath</code> lead through what the entity passes. There is no <code>collision_enter</code> between such things, while triggers, <code>raycast</code> and <code>canSee</code> still notice them.</p>
 <h2 id="good-to-know">Good to know</h2>
 <ul>
 <li>Scale a collider's entity evenly unless it is a box.</li>

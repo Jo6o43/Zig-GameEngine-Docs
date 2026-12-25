@@ -109,8 +109,8 @@
 <div class="function" id="drive"><code>entity.drive(forward: number, steer: number?, handbrake: number?) -&gt; boolean</code>
 <p><code>vehicle</code> only. Forward and steer go from -1 to 1, to the right for steer, and the handbrake from 0 to 1. Driving against the motion brakes. Lasts until the next call.</p></div>
 <h2 id="seeing-and-finding-a-way">Seeing and finding a way</h2>
-<div class="function" id="raycast"><code>entity.raycast(x: number, y: number, z: number, dx: number, dy: number, dz: number, distance: number) -&gt; RaycastHit?</code>
-<p>Origin, direction and length in world space. Ignores the calling entity. In on_update it hits things where they are shown, like positionOf.</p></div>
+<div class="function" id="raycast"><code>entity.raycast(x: number, y: number, z: number, dx: number, dy: number, dz: number, distance: number, through: string?) -&gt; RaycastHit?</code>
+<p>Origin, direction and length in world space. Ignores the calling entity. In on_update it hits things where they are shown, like positionOf. With tags, "friend, glass", it goes through what has one of them.</p></div>
 <div class="function" id="pick"><code>entity.pick(x: number, y: number, distance: number) -&gt; RaycastHit?</code>
 <p>What is solid at a place on screen, up to a distance from the camera: 0.5, 0.5 is the middle. The body that carries the camera does not count.</p></div>
 <div class="function" id="toScreen"><code>entity.toScreen(x: number, y: number, z: number) -&gt; (number?, number?, number?)</code>
