@@ -45,7 +45,7 @@ entity.setAnimation("grounded", grounded)</code></pre>
 <h2>Steps you can hear</h2>
 <p>Name moments of a clip in the animator's <code>events</code>, as in <code>run 0.15 step, run 0.45 step</code>. The scripts hear an <a href="events.html#animation"><code>animation</code></a> event with the name <code>step</code>.</p>
 <h2>Something in the hand</h2>
-<p>Make the sword a child of the entity with the <code>animator</code>, and give it an <code>attachment</code> with the name of a joint. It goes wherever that joint goes. In the editor it stays at its parent until Play.</p>
+<p>Make the sword a child of the entity with the <code>animator</code>, and give it an <code>attachment</code> with the name of a joint. It goes wherever that joint goes. The editor shows it at the joint too, on the model standing still, so you can drag and turn it until it sits right.</p>
 <h2>Falling down</h2>
 <p>Add a <code>ragdoll</code> beside the animator. <code>startRagdoll()</code> lets the model drop as it is, <code>pushRagdoll</code> gives it a kick, and <code>stopRagdoll()</code> brings the animation back.</p>
 <h2>Faces</h2>
