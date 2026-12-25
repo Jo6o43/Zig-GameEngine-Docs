@@ -110,7 +110,7 @@
 <p><code>vehicle</code> only. Forward and steer go from -1 to 1, to the right for steer, and the handbrake from 0 to 1. Driving against the motion brakes. Lasts until the next call.</p></div>
 <h2 id="seeing-and-finding-a-way">Seeing and finding a way</h2>
 <div class="function" id="raycast"><code>entity.raycast(x: number, y: number, z: number, dx: number, dy: number, dz: number, distance: number, through: string?) -&gt; RaycastHit?</code>
-<p>Origin, direction and length in world space. Ignores the calling entity. In on_update it hits things where they are shown, like positionOf. With tags, "friend, glass", it goes through what has one of them.</p></div>
+<p>Origin, direction and length in world space. Ignores the calling entity. In on_update it hits things where they are shown, like positionOf. With tags, "friend, glass", it goes through what has one of them itself: a child with a collider of its own needs the tag too.</p></div>
 <div class="function" id="pick"><code>entity.pick(x: number, y: number, distance: number) -&gt; RaycastHit?</code>
 <p>What is solid at a place on screen, up to a distance from the camera: 0.5, 0.5 is the middle. The body that carries the camera does not count.</p></div>
 <div class="function" id="toScreen"><code>entity.toScreen(x: number, y: number, z: number) -&gt; (number?, number?, number?)</code>
@@ -120,7 +120,7 @@
 <div class="function" id="findPath"><code>entity.findPath(x: number, y: number, z: number) -&gt; { PathPoint }?</code>
 <p>Points on the ground to walk to one after the other, from this entity to the place nearest below the position, around what stands still. nil without a way. Costs more the farther it is, so ask a few times a second, not every step.</p></div>
 <div class="function" id="walkTo"><code>entity.walkTo(x: number, y: number, z: number, speed: number, near: number?) -&gt; "walking" | "there" | "lost"</code>
-<p>Walks a <code>character_controller</code> to a place, around the walls and other characters, at a speed in meters per second. Call it in every <code>on_fixed_update</code>, also with a place that moves: it looks for a new way by itself. The answer is <code>"there"</code> once the way left is no longer than <code>near</code>, 0.2 at least, <code>"lost"</code> without a way, and <code>"walking"</code> until then. To stop on the way, call <code>moveCharacter(0, 0)</code> instead.</p></div>
+<p>Walks a <code>character_controller</code> to a place, around the walls, other characters and loose things, at a speed in meters per second. Call it in every <code>on_fixed_update</code>, also with a place that moves: it looks for a new way by itself. The answer is <code>"there"</code> once the way left is no longer than <code>near</code>, 0.2 at least, <code>"lost"</code> without a way, and <code>"walking"</code> until then. To stop on the way, call <code>moveCharacter(0, 0)</code> instead.</p></div>
 <h2 id="animation">Animation</h2>
 <div class="function" id="playAnimation"><code>entity.playAnimation(clip: string, fade: number?, loop: boolean?) -&gt; boolean</code>
 <p>Switches this entity's animator to a clip, crossfading for <code>fade</code> seconds (0.2 by default). Repeating the current clip is harmless. <code>loop</code> replaces the animator's own; without it a clip holds its last pose, also when asked for again: play another first, or use a layer.</p></div>

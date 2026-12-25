@@ -40,7 +40,7 @@
 <tr><td>Can it see that one?</td><td><code>canSee</code></td></tr>
 <tr><td>How do I get there?</td><td><code>walkTo</code> goes, <code>findPath</code> only tells the way</td></tr>
 </table></div>
-<p>A ray that starts in the entity does not hit the entity itself. Name tags after the distance, and it goes through what has one of them, such as a shot past friends:</p>
+<p>A ray that starts in the entity does not hit the entity itself. Name tags after the distance, and it goes through what has one of them, such as a shot past friends. A shield that is a child with a collider of its own needs the tag too:</p>
 <pre><code>local hit = entity.raycast(x, y, z, dx, dy, dz, 50, "friend, glass")
 if hit then
 	entity.damage(hit.entity, 10)
