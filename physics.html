@@ -71,7 +71,7 @@ end</code></pre>
 <ul>
 <li>Scale a collider's entity evenly unless it is a box.</li>
 <li>Very fast small things can pass through thin walls. Make walls thicker.</li>
-<li>Characters and ragdolls are not pushed by <code>explode</code>, which also goes through walls.</li>
+<li>Characters and ragdolls are not pushed by <code>explode</code>, nor is a thing whose middle is behind a wall, a floor or another static collider.</li>
 </ul>
 <p>All the details are in the wiki's Scene physics (<code>docs/wiki/world-gameplay.md</code> in the engine's folder).</p>
 </main>
