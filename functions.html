@@ -22,6 +22,8 @@
 <p>Where it is, counted from its parent. Works in <code>on_init</code> too, as all functions down to <code>getWorldScale</code> do.</p></div>
 <div class="function" id="setPosition"><code>entity.setPosition(x: number, y: number, z: number)</code>
 <p>Puts it somewhere, counted from its parent. Not for dynamic bodies and characters, which physics moves: use <code>teleport</code>.</p></div>
+<div class="function" id="easePosition"><code>entity.easePosition(x: number, y: number, z: number, seconds: number)</code>
+<p>Glides there over some seconds, slow at both ends, such as a door or a lift. Counted from its parent. Call it once; a later call or <code>setPosition</code> takes over from where it is. Works in <code>on_init</code> too.</p></div>
 <div class="function" id="getWorldPosition"><code>entity.getWorldPosition() -&gt; (number, number, number)</code>
 <p>Where it is in the world.</p></div>
 <div class="function" id="setWorldPosition"><code>entity.setWorldPosition(x: number, y: number, z: number)</code>
@@ -30,6 +32,8 @@
 <p>How it is turned from its parent, in degrees around X, Y and Z.</p></div>
 <div class="function" id="setRotation"><code>entity.setRotation(x: number, y: number, z: number)</code>
 <p>Turns it, counted from its parent, in degrees.</p></div>
+<div class="function" id="easeRotation"><code>entity.easeRotation(x: number, y: number, z: number, seconds: number)</code>
+<p>Turns there over some seconds, slow at both ends, in degrees counted from its parent. Each angle goes its own way: from 350 on to 370, not to 10. Works in <code>on_init</code> too.</p></div>
 <div class="function" id="getWorldRotation"><code>entity.getWorldRotation() -&gt; (number, number, number)</code>
 <p>How it is turned in the world, in degrees. The same direction may come back as other numbers than you set.</p></div>
 <div class="function" id="setWorldRotation"><code>entity.setWorldRotation(x: number, y: number, z: number)</code>

@@ -50,6 +50,17 @@ return lift</code></pre>
 	end
 end</code></pre>
 <p>The time is that of the game: it stands still while the game is paused. To repeat something, let the function call <code>after</code> again. To call it off, keep what <code>after</code> gives back, <code>local stop = entity.after(...)</code>, and call <code>stop()</code>.</p>
+<h2 id="doors-and-lifts">Doors and lifts</h2>
+<p><code>easePosition</code> and <code>easeRotation</code> glide to a place or rotation over some seconds, slow at both ends. Call them once, and they go on by themselves. This door turns open in one second when somebody sends it <code>open</code>, and closes three seconds later:</p>
+<pre><code>on_event = function(entity, _, event)
+	if event.kind == "message" and event.name == "open" then
+		entity.easeRotation(0, 90, 0, 1)
+		entity.after(4, function()
+			entity.easeRotation(0, 0, 0, 1)
+		end)
+	end
+end</code></pre>
+<p>Give the door a parent at its hinge and turn that one, or it turns about its middle. A lift with a collider takes along who stands on it.</p>
 <h2 id="talking-to-others">Talking to others</h2>
 <p>A script cannot call another one. It sends a message, and the other hears it in <code>on_event</code>:</p>
 <pre><code>entity.send(door, "open", 90)</code></pre>
