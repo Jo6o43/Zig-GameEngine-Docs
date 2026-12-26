@@ -107,7 +107,7 @@
 <div class="function" id="setAngularVelocity"><code>entity.setAngularVelocity(x: number, y: number, z: number) -&gt; boolean</code>
 <p>Sets how fast a dynamic body turns, in degrees per second about the world's axes.</p></div>
 <div class="function" id="explode"><code>entity.explode(x: number, y: number, z: number, radius: number, impulse: number) -&gt; boolean</code>
-<p>Pushes every other dynamic body that touches a sphere away from its middle: the whole impulse in the middle, a tenth of it at the radius and beyond, by where the body's origin is. Not when a static collider stands between it and the middle of the body. No damage, and not for characters, ragdolls or what was spawned in the same frame. False when nothing was pushed.</p></div>
+<p>Pushes every other dynamic body that touches a sphere away from its middle: the whole impulse in the middle, a tenth of it at the radius and beyond, by where the body's origin is. Not when a static collider stands between it and the middle of the body. Ragdolls are pushed part by part, each by its share of their mass. No damage, and not for characters that stand or what was spawned in the same frame. False when nothing was pushed.</p></div>
 <div class="function" id="setMotor"><code>entity.setMotor(speed: number) -&gt; boolean</code>
 <p>Speed of this entity's hinge in degrees per second, or of its slider in meters per second. False without a <code>joint</code> whose <code>motor_force</code> is above zero.</p></div>
 <div class="function" id="drive"><code>entity.drive(forward: number, steer: number?, handbrake: number?) -&gt; boolean</code>
