@@ -88,7 +88,7 @@
 <div class="function" id="inVr"><code>entity.inVr() -&gt; boolean</code>
 <p>Whether the game shows in a headset. Always false in <code>on_init</code>: ask in <code>on_update</code>.</p></div>
 <div class="function" id="vibrate"><code>entity.vibrate(hand: "left" | "right", strength: number, seconds: number) -&gt; boolean</code>
-<p>Shakes a controller: strength 0 to 1, for up to 5 seconds. False without a headset.</p></div>
+<p>Shakes a controller: strength 0 to 1, for up to 5 seconds. Without a headset a side of the gamepad, which has the heavy motor on the left and the light one on the right. A later call takes over. False when nothing there can shake: of gamepads only the first can, on Windows and when it is an Xbox one or passes for one.</p></div>
 <h2 id="moving">Moving</h2>
 <div class="function" id="moveCharacter"><code>entity.moveCharacter(x: number, z: number) -&gt; boolean</code>
 <p>character_controller only. Walks at x, z meters per second until told otherwise, climbing steps and slopes.</p></div>

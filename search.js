@@ -45,6 +45,7 @@ const places = [
   ["Names", "input.html#names", "Input"],
   ["Axes", "input.html#axes", "Input"],
   ["Keyboard and gamepad together", "input.html#keyboard-and-gamepad-together", "Input"],
+  ["Shake the gamepad", "input.html#shake-the-gamepad", "Input"],
   ["Look with the mouse", "input.html#look-with-the-mouse", "Input"],
   ["The cursor", "input.html#the-cursor", "Input"],
   ["What you need", "install.html#what-you-need", "Install and run"],
